@@ -345,130 +345,235 @@ const CREDENTIAL_PASSES = [
 ];
 
 // ============================================================================
-// 2. INLINE SVG APP ICONS FOR TOOLKIT DOCK
+// 2. INLINE SVG APP ICONS FOR TOOLKIT DOCK (UPDATED FROM change-logo.txt)
 // ============================================================================
 
 const ToolAppIcon = memo(function ToolAppIcon({ id }) {
   switch (id) {
     case 'figma':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <path d="M9 3h3v6H9a3 3 0 1 1 0-6Z" fill="#F24E1E" />
-          <path d="M12 3h3a3 3 0 1 1 0 6h-3V3Z" fill="#FF7262" />
-          <path d="M12 9h3a3 3 0 1 1 0 6h-3V9Z" fill="#1ABCFE" />
-          <path d="M9 9h3v6H9a3 3 0 1 1 0-6Z" fill="#A259FF" />
-          <path d="M9 15h3v3a3 3 0 1 1-3-3Z" fill="#0ACF83" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#0acf83" d="M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129m0 0" />
+          <path fill="#a259ff" d="M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5m0 0" />
+          <path fill="#f24e1e" d="M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5m0 0" />
+          <path fill="#ff7262" d="M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0" />
+          <path fill="#1abcfe" d="M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5S76.6 43 88.5 43S110 52.6 110 64.5m0 0" />
         </svg>
       );
     case 'xd':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#470137" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#FF61F6" fontSize="9.5" fontWeight="700" fontFamily="monospace">
-            Xd
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#470137" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6" />
+          <path fill="#ff61f6" d="m67.307 34.4l-16 26.4l17.066 28c.107.213.16.427.107.64s-.267.053-.587.107H55.68c-.853 0-1.44-.054-1.813-.587c-1.12-2.24-2.294-4.427-3.414-6.667c-1.12-2.186-2.346-4.426-3.626-6.72s-2.56-4.586-3.84-6.933h-.107c-1.12 2.293-2.347 4.587-3.573 6.88a899 899 0 0 0-3.627 6.827c-1.227 2.24-2.453 4.533-3.68 6.72c-.213.533-.64.586-1.227.586H19.04c-.213 0-.373.107-.373-.16a.74.74 0 0 1 .106-.586l16.587-27.2l-16.16-27.36c-.16-.214-.213-.427-.107-.534c.107-.16.32-.213.534-.213h12.106c.267 0 .534.053.747.107c.213.106.373.266.533.48c1.014 2.293 2.187 4.586 3.414 6.88c1.28 2.293 2.506 4.533 3.84 6.773c1.28 2.24 2.453 4.48 3.573 6.773h.107c1.12-2.346 2.293-4.64 3.466-6.88s2.4-4.48 3.627-6.72s2.4-4.533 3.573-6.72c.054-.213.16-.426.32-.533c.214-.107.427-.16.694-.107H66.88a.49.49 0 0 1 .587.374c.053.053-.054.266-.16.373m24.64 56.267c-3.947.053-7.894-.747-11.467-2.4c-3.36-1.547-6.133-4.107-8.053-7.254c-1.974-3.253-2.934-7.306-2.934-12.16c-.053-3.946.96-7.84 2.934-11.253c2.026-3.467 4.96-6.347 8.48-8.267c3.733-2.08 8.213-3.093 13.493-3.093c.267 0 .64 0 1.12.053c.48.054 1.013.054 1.653.107V29.547c0-.374.16-.587.534-.587h10.826c.267-.053.48.16.534.373v50.88c0 .96.053 2.027.106 3.2c.107 1.12.16 2.187.214 3.094c0 .373-.16.693-.534.853a40.7 40.7 0 0 1-8.693 2.56c-2.72.48-5.44.747-8.213.747M97.173 80V56.533c-.48-.106-.96-.213-1.44-.266a19 19 0 0 0-1.76-.107c-2.08 0-4.16.427-6.026 1.387a11.96 11.96 0 0 0-4.534 3.946c-1.173 1.707-1.76 4-1.76 6.774a14.9 14.9 0 0 0 .907 5.493c.533 1.44 1.333 2.72 2.4 3.787a9.2 9.2 0 0 0 3.627 2.133c1.44.48 2.933.693 4.426.693c.8 0 1.547-.053 2.24-.106c.694.053 1.28-.054 1.92-.267" />
         </svg>
       );
     case 'wcag':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#064E3B" />
-          <text x="12" y="15" textAnchor="middle" fill="#00E599" fontSize="8.5" fontWeight="700" fontFamily="monospace">
-            AA
-          </text>
-        </svg>
+        <img
+          src="https://www.w3.org/WAI/WCAG21/wcag2.1AA-v"
+          alt="Level AA conformance, W3C Web Content Accessibility Guidelines 2.1"
+          className="h-7 w-auto object-contain"
+        />
       );
     case 'material':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" fill="#1849A9" />
-          <path d="M7 8.5h10v7H7z" fill="#FFFFFF" />
-          <path d="M7 8.5l5 4.5 5-4.5" fill="none" stroke="#1849A9" strokeWidth="1.5" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M0 0h32v32H0z" fill="none" />
+          <path fill="#1b50e0" d="M16 0C7.172 0 0 7.172 0 16s7.172 16 16 16s16-7.172 16-16S24.828 0 16 0m0 1c3.828 0 7.307 1.443 9.958 3.802H6.041A14.92 14.92 0 0 1 15.999 1zM6.417 5.802h19.167l-9.583 19.161zm-1.615.24v19.917A14.92 14.92 0 0 1 1 16.001c0-3.828 1.443-7.307 3.802-9.958zm22.396 0A14.92 14.92 0 0 1 31 16c0 3.828-1.443 7.307-3.802 9.958zm-21.396.76L15.5 26.198H5.802zm20.396 0v19.396H16.5l9.703-19.396zM6.042 27.198h19.917C23.219 29.651 19.673 31 16.001 31s-7.219-1.349-9.958-3.802z" />
         </svg>
       );
     case 'claude':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#D97757" />
-          <path d="M12 6v12M6 12h12M7.8 7.8l8.4 8.4M16.2 7.8l-8.4 8.4" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#d97757" d="m25.144 85.096l25.159-14.118l.421-1.23l-.421-.68h-1.23l-4.21-.26l-14.377-.388l-12.466-.518l-12.078-.648l-3.044-.648l-2.85-3.755l.292-1.879l2.558-1.716l3.659.324l8.095.55l12.143.842l8.807.519l13.05 1.36h2.072l.292-.842l-.713-.518l-.55-.519l-12.564-8.516l-13.6-9.002l-7.123-5.18l-3.853-2.623l-1.943-2.461l-.842-5.375l3.497-3.853l4.695.323l1.198.324l4.76 3.659l10.168 7.869l13.276 9.779l1.943 1.619l.777-.55l.097-.39l-.875-1.457l-7.22-13.049l-7.707-13.276l-3.432-5.504l-.907-3.304c-.323-1.36-.55-2.492-.55-3.885L33.53.712L35.73 0l5.311.713l2.235 1.942l3.302 7.545l5.343 11.884l8.29 16.158l2.428 4.792l1.295 4.436l.486 1.36h.842v-.777l.68-9.099l1.263-11.172l1.23-14.377l.421-4.047L70.864 4.5l3.983-2.623l3.109 1.49l2.558 3.658l-.356 2.364l-1.522 9.876l-2.979 15.478l-1.943 10.362h1.133l1.296-1.295l5.245-6.962l8.808-11.01l3.886-4.37l4.533-4.825l2.914-2.3h5.505l4.047 6.023l-1.813 6.218l-5.666 7.188l-4.696 6.087l-6.735 9.067l-4.21 7.253l.39.583l1.003-.097l15.219-3.238l8.224-1.49l9.811-1.683l4.437 2.072l.485 2.105l-1.748 4.306l-10.491 2.59l-12.305 2.461l-18.328 4.34l-.226.162l.259.323l8.257.778l3.53.194h8.645l16.093 1.198l4.21 2.784l2.525 3.4l-.421 2.59l-6.476 3.304l-8.743-2.073l-20.4-4.857l-6.993-1.749h-.972v.583l5.829 5.7l10.685 9.649l13.373 12.434l.68 3.076l-1.716 2.429l-1.813-.26l-11.754-8.84l-4.534-3.982l-10.264-8.646h-.68v.907l2.364 3.465l12.499 18.78l.647 5.764l-.906 1.878l-3.238 1.133l-3.562-.647l-7.318-10.265l-7.545-11.56l-6.087-10.361l-.745.421l-3.595 38.694l-1.683 1.975l-3.886 1.49l-3.238-2.46l-1.716-3.984l1.716-7.868l2.072-10.265l1.684-8.16l1.522-10.135l.906-3.368l-.064-.226l-.745.097l-7.642 10.492l-11.624 15.704l-9.197 9.843l-2.201.875l-3.82-1.976l.355-3.53l2.137-3.14l12.726-16.19l7.674-10.038l4.954-5.796l-.033-.842h-.29L22.066 98.987l-6.023.777l-2.59-2.429l.324-3.982l1.23-1.296l10.168-6.994Z" />
         </svg>
       );
     case 'chatgpt':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#10A37F" />
-          <circle cx="12" cy="12" r="5" fill="none" stroke="#FFFFFF" strokeWidth="2" />
-          <circle cx="12" cy="12" r="1.8" fill="#FFFFFF" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-[#171315]" viewBox="0 0 512 512" aria-hidden="true">
+          <path d="M0 0h512v512H0z" fill="none" />
+          <path fill="currentColor" d="M132.4 291.9c-18.9-11-31.9-35-31.9-58c0-27.5 16.8-52.2 42.2-61.8v79.6c0 4.5 1.7 7.6 5.8 10l87.5 50.8l-30.9 17.8c-1.7 1-4.5 1-6.2 0zm31.6-42.2l30.6 18.2V166.6c0-4.5 1.7-7.6 5.8-10l69-40.2c-11.7-9.3-26.1-14.4-41.2-14.4c-38.8 0-67.3 28.1-67.3 65.6v76.5c0 2.5.7 4.2 3.1 5.6m48.8 29.1l41.5 23.3l41.2-23.3v-49.4l-41.2-23.3l-41.5 23.3zm0-105v35.7l87.5-51.1c4.1-2.4 7.9-2.1 11.3 0l69.3 40.5c.7-3.1.7-6.9.7-9.6c0-34.7-26.4-66.9-68.3-66.9c-11 0-22.3 2.4-31.2 7.6l-66.2 38.4c-2.5 1.3-3.1 3-3.1 5.4M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0s256 114.6 256 256m-85.7 18.4c0-24-10.3-47-29.2-63.8c1.7-7.2 3.1-14.8 3.1-22c0-48.4-39.5-84.8-84.8-84.8c-9.3 0-18.5 1.7-27.5 4.8c-15.4-15.4-36.4-25.1-59.7-25.1c-41.2 0-75.5 29.5-83.1 68.7c-38.4 9.6-63.2 45.3-63.2 81.7c0 24 10.3 47 29.2 63.8c-1.7 7.2-3.1 14.8-3.1 22c0 48.4 39.5 84.8 84.8 84.8c9.3 0 18.5-1.7 27.5-4.8c15.4 15.4 36.4 25.1 59.7 25.1c41.2 0 75.5-29.5 83.1-68.7c38.4-9.6 63.2-45.3 63.2-81.7m-50.5-58L309.2 178c-1.7-1-4.5-1-6.2 0l-30.9 17.8l87.9 51.1c4.1 2.4 5.8 5.5 5.8 10v79.3c25.4-9.6 41.9-34.7 41.9-61.8c0-23-13-47.1-31.9-58m-80.3 118v-35.7L208 349.5c-4.1 2.4-7.6 2.4-11.7 0l-69-39.8c-.3 3.1-.7 6.5-.7 10c0 36.7 28.8 66.2 68.3 66.2c11 0 22.3-2.4 31.2-7.6l66.2-38.4c2.5-1.3 3.2-3.1 3.2-5.5m49.1-75.8l-30.9-18.2v101.3c0 4.5-1.7 7.6-5.8 10l-69 40.2c11.7 9.3 26.1 14.4 41.2 14.4c38.8 0 67.6-28.1 67.6-65.6v-76.5c0-2.5-.7-4.2-3.1-5.6" />
         </svg>
       );
     case 'stitch':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#1A73E8" />
-          <path d="M12 5.5L13.8 10.2L18.5 12L13.8 13.8L12 18.5L10.2 13.8L5.5 12L10.2 10.2Z" fill="#FFFFFF" />
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <defs>
+            <path id="SVGLwxKdd0s" fill="#00b95c" d="M20.184 82.608c10.753-.525 18.918-12.244 18.237-26.174c-.68-13.93-9.95-24.797-20.703-24.271S-1.2 44.407-.519 58.337s9.95 24.797 20.703 24.271" />
+            <path id="SVGT9BAbb4m" fill="#000" d="M32.447 0c.68 0 1.273.465 1.439 1.125a39 39 0 0 0 1.999 5.905q3.23 7.5 8.854 13.125q5.626 5.626 13.125 8.855a39 39 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438s-.464 1.273-1.125 1.439a39 39 0 0 0-5.905 1.999q-7.5 3.23-13.125 8.854q-5.625 5.626-8.854 13.125a39 39 0 0 0-2 5.906a1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a39 39 0 0 0-2-5.905q-3.227-7.5-8.854-13.125q-5.625-5.625-13.125-8.854a39 39 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a39 39 0 0 0 5.905-2q7.5-3.228 13.125-8.854q5.626-5.624 8.855-13.125a39 39 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0" />
+          </defs>
+          <g fill="none">
+            <path fill="#ffe432" d="M-5.859 50.734c7.498 2.663 16.116-2.33 19.249-11.152s-.406-18.131-7.904-20.794s-16.116 2.33-19.25 11.151c-3.132 8.822.407 18.132 7.905 20.795" filter="url(#SVGvfO3YbvO)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#fc413d" d="M27.433 21.649c10.3 0 18.651-8.535 18.651-19.062s-8.35-19.062-18.651-19.062S8.78-7.94 8.78 2.587s8.35 19.062 18.652 19.062z" filter="url(#SVGSTpOYd3b)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <use href="#SVGLwxKdd0s" filter="url(#SVGmOLV3bhh)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <use href="#SVGLwxKdd0s" filter="url(#SVGmOLV3bhh)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#00b95c" d="M30.954 74.181c9.014-5.485 11.427-17.976 5.389-27.9c-6.038-9.925-18.241-13.524-27.256-8.04c-9.015 5.486-11.428 17.977-5.39 27.902c6.04 9.924 18.242 13.523 27.257 8.038" filter="url(#SVGVWaCgauB)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#3186ff" d="M67.391 42.993c10.132 0 18.346-7.91 18.346-17.666S77.523 7.66 67.391 7.66s-18.346 7.91-18.346 17.667s8.214 17.666 18.346 17.666" filter="url(#SVGPdjLxeeN)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#fbbc04" d="M-13.065 40.944c9.33 7.094 22.959 4.869 30.442-4.972c7.483-9.84 5.987-23.569-3.343-30.663S-8.924.439-16.408 10.28c-7.483 9.84-5.986 23.57 3.343 30.664" filter="url(#SVGSbWx5bQW)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#3186ff" d="M34.74 51.43c11.135 7.656 25.896 5.524 32.968-4.764s3.779-24.832-7.357-32.488C49.215 6.52 34.455 8.654 27.382 18.94c-7.072 10.288-3.779 24.833 7.357 32.49Z" filter="url(#SVGLIlv0dhR)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#749bff" d="M54.984-2.336c2.833 3.852-.808 11.34-8.131 16.727s-15.557 6.631-18.39 2.78c-2.833-3.853.807-11.342 8.13-16.728s15.558-6.631 18.39-2.78z" filter="url(#SVGEmd5stao)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#fc413d" d="M31.727 16.104C43.053 5.598 46.94-8.626 40.41-15.666S19.404-19.898 8.078-9.392s-15.214 24.73-8.683 31.77c6.53 7.04 21.006 4.232 32.332-6.274" filter="url(#SVGCvRGidom)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <path fill="#ffee48" d="M8.51 53.838c6.732 4.818 14.46 5.55 17.262 1.636c2.802-3.915-.384-10.994-7.116-15.812s-14.46-5.55-17.261-1.636c-2.802 3.915.383 10.994 7.115 15.812" filter="url(#SVGOR8Eqcgw)" mask="url(#SVGY0PXekXx)" transform="scale(1.97245)" />
+            <defs>
+              <linearGradient id="SVG1oAMmOOu" x1="18.447" x2="52.153" y1="43.42" y2="15.004" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#4893fc" />
+                <stop offset=".27" stopColor="#4893fc" />
+                <stop offset=".777" stopColor="#969dff" />
+                <stop offset="1" stopColor="#bd99fe" />
+              </linearGradient>
+              <linearGradient id="SVGOnedZoDA" x1="18.447" x2="52.153" y1="43.42" y2="15.004" gradientUnits="userSpaceOnUse" href="#SVG1oAMmOOu" />
+              <filter id="SVGvfO3YbvO" width="39.274" height="43.217" x="-19.824" y="13.152" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="2.46" />
+              </filter>
+              <filter id="SVGSTpOYd3b" width="84.868" height="85.688" x="-15.001" y="-40.257" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="11.891" />
+              </filter>
+              <filter id="SVGmOLV3bhh" width="79.454" height="90.916" x="-20.776" y="11.927" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="10.109" />
+              </filter>
+              <filter id="SVGVWaCgauB" width="79.731" height="81.505" x="-19.845" y="15.459" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="10.109" />
+              </filter>
+              <filter id="SVGPdjLxeeN" width="75.117" height="73.758" x="29.832" y="-11.552" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="9.606" />
+              </filter>
+              <filter id="SVGSbWx5bQW" width="78.135" height="78.758" x="-38.583" y="-16.253" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="8.706" />
+              </filter>
+              <filter id="SVGLIlv0dhR" width="78.877" height="77.539" x="8.107" y="-5.966" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="7.775" />
+              </filter>
+              <filter id="SVGEmd5stao" width="56.272" height="51.81" x="13.587" y="-18.488" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="6.957" />
+              </filter>
+              <filter id="SVGCvRGidom" width="70.856" height="69.306" x="-15.526" y="-31.297" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="5.876" />
+              </filter>
+              <filter id="SVGOR8Eqcgw" width="55.501" height="51.571" x="-14.168" y="20.964" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur result="effect1_foregroundBlur_2001_67" stdDeviation="7.273" />
+              </filter>
+              <mask id="SVGY0PXekXx" maskUnits="userSpaceOnUse">
+                <use href="#SVGT9BAbb4m" />
+                <path fill="url(#SVGOnedZoDA)" d="M32.447 0c.68 0 1.273.465 1.439 1.125a39 39 0 0 0 1.999 5.905q3.23 7.5 8.854 13.125q5.626 5.626 13.125 8.855a39 39 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438s-.464 1.273-1.125 1.439a39 39 0 0 0-5.905 1.999q-7.5 3.23-13.125 8.854q-5.625 5.626-8.854 13.125a39 39 0 0 0-2 5.906a1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a39 39 0 0 0-2-5.905q-3.227-7.5-8.854-13.125q-5.625-5.625-13.125-8.854a39 39 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a39 39 0 0 0 5.905-2q7.5-3.228 13.125-8.854q5.626-5.624 8.855-13.125a39 39 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0" />
+              </mask>
+            </defs>
+          </g>
         </svg>
       );
     case 'illustrator':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#330000" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#FF9A00" fontSize="9.5" fontWeight="700" fontFamily="monospace">
-            Ai
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#300" d="M22.7 1.6h82.7c12.5 0 22.7 10.1 22.7 22.7v79.5c0 12.5-10.1 22.7-22.7 22.7H22.7C10.1 126.4 0 116.3 0 103.7V24.3C0 11.7 10.1 1.6 22.7 1.6" />
+          <path fill="#ff9a00" d="M61.9 76.3H42l-4 12.5c-.1.5-.5.8-1 .7H27c-.6 0-.7-.3-.6-1l17.2-49.4c.2-.5.3-1.1.5-1.8c.2-1.1.3-2.3.3-3.5c-.1-.3.2-.5.4-.6h13.8c.4 0 .6.2.7.4l19.5 54.9c.2.6 0 .9-.5.9H67.1c-.4.1-.7-.2-.9-.6zM45.1 65.4h13.5c-.3-1.1-.7-2.5-1.2-3.8c-.5-1.4-1-3-1.4-4.6c-.5-1.7-1-3.3-1.5-4.9c-.5-1.7-1-3.2-1.4-4.7q-.6-2.25-1.2-4.2h-.1q-.75 3.45-1.8 6.9c-.8 2.6-1.6 5.2-2.5 7.9c-.8 2.7-1.6 5.2-2.4 7.4m45.6-22.7c-1.8.1-3.5-.6-4.7-1.9s-1.9-3.1-1.8-4.9c-.1-1.8.6-3.5 1.9-4.7s3-1.9 4.7-1.9c2.1 0 3.7.6 4.9 1.9s1.8 3 1.8 4.7c.1 1.8-.6 3.6-1.9 4.9s-3.1 2-4.9 1.9m-6 46.3V47.9c0-.5.2-.7.7-.7H96c.5 0 .7.3.7.7V89c0 .6-.2.9-.7.9H85.5c-.5-.1-.8-.4-.8-.9" />
         </svg>
       );
     case 'photoshop':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#001E36" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#31A8FF" fontSize="9.5" fontWeight="700" fontFamily="monospace">
-            Ps
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#001e36" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6" />
+          <path fill="#31a8ff" d="M45.867 33.333c-1.6 0-3.2 0-4.853.054c-1.654.053-3.201.053-4.641.107c-1.44.053-2.773.053-4.053.106c-1.227.053-2.08.053-2.987.053c-.373 0-.533.213-.533.587v54.88c0 .48.213.694.64.694h10.347c.373-.054.64-.374.586-.747v-17.12c1.013 0 1.76 0 2.294.053c.533.053 1.386.053 2.666.053c4.374 0 8.374-.48 12-1.813c3.467-1.28 6.454-3.52 8.587-6.507q3.2-4.48 3.2-11.36c0-2.4-.426-4.693-1.226-6.933A17 17 0 0 0 64 39.36a19.05 19.05 0 0 0-7.147-4.374c-2.987-1.12-6.613-1.653-10.986-1.653m1.19 10.505c1.9.036 3.75.368 5.476 1.068c1.547.587 2.827 1.654 3.734 3.04a8.8 8.8 0 0 1 1.227 4.748c0 2.346-.534 4.16-1.654 5.493c-1.174 1.333-2.667 2.347-4.373 2.827c-1.974.64-4.054.959-6.134.959h-2.827c-.64 0-1.332-.053-2.079-.106v-17.92c.373-.054 1.12-.107 2.187-.053c1.013-.054 2.239-.054 3.626-.054q.41-.01.817-.002m44.73 2.723c-3.787 0-6.934.586-9.44 1.866c-2.293 1.067-4.267 2.773-5.6 4.906c-1.173 1.974-1.814 4.16-1.814 6.454a11.45 11.45 0 0 0 1.227 5.44a13.8 13.8 0 0 0 4.054 4.533a32.6 32.6 0 0 0 7.573 3.84c2.613 1.013 4.373 1.813 5.227 2.506c.853.694 1.28 1.387 1.28 2.134c0 .96-.587 1.867-1.44 2.24c-.96.48-2.4.747-4.427.747c-2.133 0-4.267-.267-6.294-.8a22.8 22.8 0 0 1-6.613-2.613c-.16-.107-.32-.16-.48-.053c-.16.106-.213.319-.213.479v9.28c-.053.427.213.8.587 1.013a21.5 21.5 0 0 0 5.44 1.707c2.4.48 4.799.693 7.252.693c3.84 0 7.041-.586 9.654-1.706c2.4-.96 4.48-2.613 5.973-4.747a12.4 12.4 0 0 0 2.08-7.093a11.5 11.5 0 0 0-1.226-5.493c-1.014-1.814-2.454-3.307-4.214-4.427a38.6 38.6 0 0 0-8.213-3.894a49 49 0 0 1-3.787-1.76c-.693-.373-1.333-.853-1.813-1.44c-.32-.427-.533-.906-.533-1.386s.16-1.013.426-1.44c.374-.533.96-.907 1.653-1.067c1.014-.266 2.134-.427 3.2-.374c2.027 0 4 .267 5.974.694c1.814.373 3.52.96 5.12 1.814c.213.106.48.106.96 0a.66.66 0 0 0 .267-.534v-8.693c0-.214-.054-.427-.107-.64c-.107-.213-.32-.427-.533-.48A18.8 18.8 0 0 0 98.4 47.04a46 46 0 0 0-6.613-.48z" />
         </svg>
       );
     case 'premiere':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#00005B" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#9999FF" fontSize="9.5" fontWeight="700" fontFamily="monospace">
-            Pr
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 512 512" aria-hidden="true">
+          <path d="M0 0h512v512H0z" fill="none" />
+          <path fill="#00005b" d="M90.7 6.4h330.7c50.1 0 90.7 40.5 90.7 90.7V415c0 50.1-40.5 90.7-90.7 90.7H90.7C40.5 505.6 0 465.1 0 414.9V97.1C0 46.9 40.5 6.4 90.7 6.4" />
+          <path fill="#99f" d="M121.6 356.3V136.5c0-1.5.6-2.3 2.1-2.3c3.6 0 7 0 11.9-.2c5.1-.2 10.5-.2 16.2-.4c5.8-.2 11.9-.2 18.6-.4c6.6-.2 13-.2 19.4-.2c17.5 0 32 2.1 43.9 6.6c10.7 3.6 20.5 9.6 28.6 17.5c6.8 6.8 12.2 15.1 15.6 24.3c3.2 9 4.9 18.1 4.9 27.7c0 18.3-4.3 33.5-12.8 45.4s-20.5 20.9-34.3 26c-14.5 5.3-30.5 7.3-48 7.3c-5.1 0-8.5 0-10.7-.2s-5.1-.2-9.2-.2v68.5c.2 1.5-.9 2.8-2.3 3h-41.4c-1.7 0-2.6-.9-2.6-2.8zm46.5-180.7v71.7c3 .2 5.8.4 8.3.4h11.3c8.3 0 16.6-1.3 24.5-3.8c6.8-1.9 12.8-6 17.5-11.3c4.5-5.3 6.6-12.6 6.6-22c.2-6.6-1.5-13.2-4.9-19c-3.6-5.5-8.7-9.8-14.9-12.2c-7.9-3.2-16.4-4.5-25.2-4.3c-5.5 0-10.5 0-14.5.2c-4.2-.2-7.2.1-8.7.3m145.5 12.6h37.3c2.1 0 3.8 1.5 4.5 3.4c.6 1.7 1.1 3.4 1.3 5.3c.4 2.1.9 4.5 1.1 6.6c.2 2.3.4 4.9.4 7.7c6.4-7.5 14.1-13.7 22.8-18.3c9.8-5.5 21.1-8.3 32.4-8.3c1.5-.2 2.8.9 3 2.3v42.5c0 1.7-1.1 2.3-3.4 2.3c-7.7-.2-15.6.4-23 2.1c-6.2 1.3-12.2 3.2-17.9 5.8c-4.1 1.9-7.9 4.5-10.9 7.9v108.8c0 2.1-.9 3-2.8 3h-42c-1.7.2-3.2-.9-3.4-2.6v-119c0-5.1 0-10.5-.2-16s-.2-11.1-.4-16.6c0-4.9-.4-9.6-.9-14.5c-.2-1.1.4-2.1 1.5-2.3c0-.4.4-.4.6-.1" />
         </svg>
       );
     case 'canva':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" fill="#00C4CC" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="sans-serif">
-            C
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M0 0h80v80H0z" fill="none" />
+          <g fill="none">
+            <g clipPath="url(#SVGFqrTtczy)">
+              <path fill="#7d2ae7" d="M40 80c22.091 0 40-17.909 40-40S62.091 0 40 0S0 17.909 0 40s17.909 40 40 40" />
+              <path fill="url(#SVGd8hhpebI)" d="M40 80c22.091 0 40-17.909 40-40S62.091 0 40 0S0 17.909 0 40s17.909 40 40 40" />
+              <path fill="url(#SVGXjE8Ac6X)" d="M40 80c22.091 0 40-17.909 40-40S62.091 0 40 0S0 17.909 0 40s17.909 40 40 40" />
+              <path fill="url(#SVG1MVRi0Vl)" d="M40 80c22.091 0 40-17.909 40-40S62.091 0 40 0S0 17.909 0 40s17.909 40 40 40" />
+              <path fill="url(#SVGlcMqmcyN)" d="M40 80c22.091 0 40-17.909 40-40S62.091 0 40 0S0 17.909 0 40s17.909 40 40 40" />
+              <path fill="#fff" d="M57.27 48.205c-.331 0-.622.279-.924.888c-3.414 6.922-9.31 11.82-16.133 11.82c-7.89 0-12.776-7.122-12.776-16.96c0-16.668 9.286-26.304 17.443-26.304c3.811 0 6.139 2.395 6.139 6.207c0 4.524-2.57 6.919-2.57 8.514c0 .716.445 1.15 1.328 1.15c3.55 0 7.715-4.078 7.715-9.84c0-5.585-4.862-9.691-13.018-9.691c-13.48 0-25.46 12.497-25.46 29.788c0 13.384 7.643 22.23 19.436 22.23c12.517 0 19.754-12.454 19.754-16.497c0-.895-.457-1.305-.935-1.305" />
+            </g>
+            <defs>
+              <radialGradient id="SVGd8hhpebI" cx="0" cy="0" r="1" gradientTransform="rotate(-49.416 84.778 18.66)scale(61.8733)" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#6420ff" />
+                <stop offset="1" stopColor="#6420ff" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="SVGXjE8Ac6X" cx="0" cy="0" r="1" gradientTransform="rotate(54.703 1.799 25.019)scale(69.7735)" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#00c4cc" />
+                <stop offset="1" stopColor="#00c4cc" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="SVG1MVRi0Vl" cx="0" cy="0" r="1" gradientTransform="rotate(-45.195 92.905 16.89)scale(61.1242 28.1118)" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#6420ff" />
+                <stop offset="1" stopColor="#6420ff" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="SVGlcMqmcyN" cx="0" cy="0" r="1" gradientTransform="rotate(66.52 8.14 30.33)scale(62.9836 105.512)" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#00c4cc" stopOpacity=".726" />
+                <stop offset="0" stopColor="#00c4cc" />
+                <stop offset="1" stopColor="#00c4cc" stopOpacity="0" />
+              </radialGradient>
+              <clipPath id="SVGFqrTtczy">
+                <path fill="#fff" d="M0 0h80v80H0z" />
+              </clipPath>
+            </defs>
+          </g>
         </svg>
       );
     case 'html5':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#E34F26" />
-          <text x="12" y="15" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="700" fontFamily="monospace">
-            H5
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#e44d26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198l-45.019 12.48z" />
+          <path fill="#f16529" d="m64 116.8l36.378-10.086l8.559-95.878H64z" />
+          <path fill="#ebebeb" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692l3.382 37.927H64zm0 35.743l-.061.017l-15.327-4.14l-.979-10.975H33.816l1.928 21.609l28.193 7.826l.063-.017z" />
+          <path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849l-15.35 4.143v14.319l28.215-7.82l.207-2.325l3.234-36.233l.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092l.628-6.978l.329-3.692z" />
         </svg>
       );
     case 'css3':
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#1572B6" />
-          <text x="12" y="15" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="700" fontFamily="monospace">
-            CS
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#1572b6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754l-45.243 12.543z" />
+          <path fill="#33a9dc" d="m64.001 117.062l36.559-10.136l8.601-96.354h-45.16z" />
+          <path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711l-3.4 38.114h-30.95z" />
+          <path fill="#ebebeb" d="m64.083 87.349l-.061.018l-15.403-4.159l-.985-11.031H33.752l1.937 21.717l28.331 7.863l.063-.018z" />
+          <path fill="#fff" d="m81.127 64.675l-1.666 18.522l-15.426 4.164v14.39l28.354-7.858l.208-2.337l2.406-26.881z" />
+          <path fill="#ebebeb" d="M64.048 23.435v13.831H30.64l-.277-3.108l-.63-7.012l-.331-3.711zm-.047 27.996v13.831H48.792l-.277-3.108l-.631-7.012l-.33-3.711z" />
         </svg>
       );
     default:
       return (
-        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#F7DF1E" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#171315" fontSize="9.5" fontWeight="700" fontFamily="monospace">
-            JS
-          </text>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 128 128" aria-hidden="true">
+          <path d="M0 0h128v128H0z" fill="none" />
+          <path fill="#f0db4f" d="M1.408 1.408h125.184v125.185H1.408z" />
+          <path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981c-3.832-1.761-8.104-3.022-9.377-5.926c-.452-1.69-.512-2.642-.226-3.665c.821-3.32 4.784-4.355 7.925-3.403c2.023.678 3.938 2.237 5.093 4.724c5.402-3.498 5.391-3.475 9.163-5.879c-1.381-2.141-2.118-3.129-3.022-4.045c-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235c-5.926 6.724-4.236 18.492 2.975 23.335c7.104 5.332 17.54 6.545 18.873 11.531c1.297 6.104-4.486 8.08-10.234 7.378c-4.236-.881-6.592-3.034-9.139-6.949c-4.688 2.713-4.688 2.713-9.508 5.485c1.143 2.499 2.344 3.63 4.26 5.795c9.068 9.198 31.76 8.746 35.83-5.176c.165-.478 1.261-3.666.38-8.581M69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149c-1.713 3.558-6.152 3.117-8.175 2.427c-2.059-1.012-3.106-2.451-4.319-4.485c-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901c4.462 2.678 10.459 3.499 16.731 2.059c4.082-1.189 7.604-3.652 9.448-7.401c2.666-4.915 2.094-10.864 2.07-17.444c.06-10.735.001-21.468.001-32.237" />
         </svg>
       );
   }
