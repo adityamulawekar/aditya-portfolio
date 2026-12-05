@@ -13,8 +13,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  GraduationCap,
-  Award,
   Play,
   RotateCcw,
   ChevronLeft,
@@ -193,11 +191,13 @@ const ARCHIVE_PROJECTS = [
   {
     id: 'enterprise-corp-web',
     meta: 'Jul–Sep 2025 · Web Redesign & AI Workflow',
+    statusLabel: 'Shipped in-house · Previous role',
     title: 'B2B Corporate Website Redesign',
     summary:
       'Problem: Outdated visual hierarchy slowed enterprise lead comprehension. Solution: Led a responsive Figma redesign using Figma AI, Google Stitch AI, and ChatGPT for rapid wireframing, cutting design cycle time by 50% (5–6 days saved per project).',
-    ctaLabel: 'View on Behance',
-    href: 'https://www.behance.net/adityamulawekar',
+    note: 'Built during my previous role — happy to walk through the Figma files and before/after flows live on a call.',
+    ctaLabel: 'Request live walkthrough',
+    href: '#contact',
     tag: '-50% design cycle',
   },
 ];
@@ -313,21 +313,17 @@ const EDUCATION_DOSSIERS = [
     degree: 'Bachelor of Computer Engineering',
     institution: "Pune District Education Association's College of Engineering",
     location: 'Pune, India',
-    year: 'Jun 2024',
     scoreValue: '7.38',
-    scoreLabel: 'CGPA',
-    focus: 'Software Engineering, HCI Foundations & Web Systems',
-    campusNote: 'President, Cultural Club (2023–24) — led event branding for 500+ attendees',
+    scoreCaption: 'CGPA · Jun 2024',
+    campusNote: 'Campus leadership: President, Cultural Club (2023–24)',
   },
   {
     id: 'diploma-cs',
     degree: 'Diploma in Computer Engineering',
     institution: 'MIT Polytechnic',
     location: 'Chh. Sambhajinagar, India',
-    year: 'Aug 2021',
     scoreValue: '90.97%',
-    scoreLabel: 'DISTINCTION',
-    focus: 'Core Computer Science, Web Technologies & Systems Fundamentals',
+    scoreCaption: 'Distinction · Aug 2021',
     campusNote: null,
   },
 ];
@@ -335,29 +331,30 @@ const EDUCATION_DOSSIERS = [
 const CREDENTIAL_PASSES = [
   {
     id: 'young-performer',
-    badge: 'HONOR · 2026',
+    year: '2026',
     title: 'Young Performer Award',
     issuer: 'Metapercept Technology Services',
-    detail: 'Recognized for product velocity, WCAG 2.1 AA delivery, and AI-assisted design workflows.',
-    dark: true,
+    detail: 'Enterprise B2B SaaS product delivery & WCAG 2.1 AA accessibility leadership.',
+    classification: 'Honor',
+    isHonor: true,
   },
   {
     id: 'uiux-cert',
-    badge: 'CERTIFICATION · 2024–2025',
+    year: '2024–25',
     title: 'UI/UX Design Certification',
-    issuer: 'Design Principles, User Research & Wireframing',
-    detail: 'Completed end-to-end UX research, usability testing, and interactive prototyping curriculum.',
-    dark: false,
-    accentHex: '#1849A9',
+    issuer: 'SevenMentor',
+    detail: 'Design principles, user research, wireframing & usability testing.',
+    classification: 'Certification',
+    isHonor: false,
   },
   {
     id: 'ai-cert',
-    badge: 'CERTIFICATION · 2021',
-    title: 'Adobe Illustrator Advanced',
-    issuer: 'Vector Graphics, Gradients & Automation',
-    detail: 'Precision vector systems, icon grids, and scalable brand asset production.',
-    dark: false,
-    accentHex: '#171315',
+    year: '2021',
+    title: 'Adobe Illustrator Advanced Course',
+    issuer: 'Vector Graphics & Automation',
+    detail: 'Precision vector systems, gradients & production asset workflows.',
+    classification: 'Certification',
+    isHonor: false,
   },
 ];
 
@@ -1587,21 +1584,29 @@ export default function PortfolioApp() {
 
                   {/* Narrative */}
                   <div className="lg:col-span-6 space-y-4">
-                    <div className="font-mono text-xs text-[var(--text-muted)]">{item.meta}</div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-xs text-[var(--text-muted)]">
+                        {item.meta}
+                      </span>
+                      <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                        {item.statusLabel}
+                      </span>
+                    </div>
                     <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
                       {item.title}
                     </h3>
                     <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
                       {item.summary}
                     </p>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      {item.note}
+                    </p>
                     <a
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
                     >
                       {item.ctaLabel}
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -1664,7 +1669,7 @@ export default function PortfolioApp() {
                     Daily toolkit
                   </h3>
                   <p className="text-sm text-[var(--text-muted)] mt-1">
-                    Select any app icon to see how it fits into my product workflow.
+                    Hover any tool to see how it fits into my product workflow.
                   </p>
                 </div>
 
@@ -1699,6 +1704,8 @@ export default function PortfolioApp() {
                     <button
                       key={tool.id}
                       type="button"
+                      onMouseEnter={() => setSelectedToolId(tool.id)}
+                      onFocus={() => setSelectedToolId(tool.id)}
                       onClick={() => setSelectedToolId(tool.id)}
                       aria-pressed={isSelected}
                       className={`p-3.5 rounded-[10px] border text-left flex flex-col items-center justify-center gap-2 transition-colors ${
@@ -1795,119 +1802,104 @@ export default function PortfolioApp() {
               </div>
             </div>
 
-            {/* Part D: Academic Foundation (Distinct 2-Column Degree Dossier Grid) */}
-            <div className="space-y-5">
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
+            {/* Part D: Academic Foundation (Swiss Editorial Ledger) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-[var(--border-hairline)]">
+              <div className="lg:col-span-4 space-y-2.5">
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                   Academic foundation
                 </h3>
-                <p className="text-sm text-[var(--text-muted)] mt-1">
-                  Computer Engineering training that grounds my design systems in real front-end constraints.
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-sm">
+                  Computer engineering roots that bridge design systems with real front-end constraints.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {EDUCATION_DOSSIERS.map((edu) => (
-                  <div
-                    key={edu.id}
-                    className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex flex-col justify-between overflow-hidden"
-                  >
-                    <div className="p-6 space-y-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="w-10 h-10 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] flex items-center justify-center text-[var(--text-primary)]">
-                          <GraduationCap className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <div className="text-right">
-                          <div className="font-mono text-lg font-semibold text-[var(--text-primary)]">
-                            {edu.scoreValue}
-                          </div>
-                          <div className="font-mono text-[10px] text-[var(--text-muted)]">
-                            {edu.scoreLabel}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+              <div className="lg:col-span-8">
+                <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+                  {EDUCATION_DOSSIERS.map((edu) => (
+                    <div
+                      key={edu.id}
+                      className="py-7 sm:py-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 sm:gap-8"
+                    >
+                      <div className="space-y-1.5 max-w-xl">
+                        <h4 className="font-display text-xl sm:text-[22px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
                           {edu.degree}
                         </h4>
-                        <p className="text-sm text-[var(--text-secondary)] mt-1">{edu.institution}</p>
-                        <p className="text-xs text-[var(--text-muted)] mt-2">{edu.focus}</p>
+                        <p className="text-sm text-[var(--text-secondary)]">
+                          {edu.institution} · {edu.location}
+                        </p>
                         {edu.campusNote && (
-                          <p className="mt-2.5 pt-2.5 border-t border-[var(--border-hairline)] text-xs text-[var(--text-muted)]">
-                            <span className="font-medium text-[var(--text-primary)]">Campus activity:</span>{' '}
+                          <p className="text-xs text-[var(--text-muted)] pt-1">
                             {edu.campusNote}
                           </p>
                         )}
                       </div>
-                    </div>
 
-                    <div className="px-6 py-3 bg-[var(--bg-subtle)] border-t border-[var(--border-hairline)] flex items-center justify-between font-mono text-xs text-[var(--text-muted)]">
-                      <span>{edu.location}</span>
-                      <span>{edu.year}</span>
+                      <div className="sm:text-right shrink-0 flex sm:flex-col items-baseline sm:items-end gap-2.5 sm:gap-1">
+                        <span className="font-mono text-3xl sm:text-[34px] leading-none font-semibold tracking-tight text-[var(--text-primary)]">
+                          {edu.scoreValue}
+                        </span>
+                        <span className="font-mono text-xs text-[var(--text-muted)]">
+                          {edu.scoreCaption}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Part E: Verified Credentials & Honors */}
-            <div className="space-y-5">
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
+            {/* Part E: Credentials & Honors (Hairline-Ruled Recognition Index) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-[var(--border-hairline)]">
+              <div className="lg:col-span-4 space-y-2.5">
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                   Credentials &amp; honors
                 </h3>
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-sm">
+                  Recognition and formal training across product design and visual craft.
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {CREDENTIAL_PASSES.map((pass) => (
-                  <div
-                    key={pass.id}
-                    style={
-                      !pass.dark && pass.accentHex
-                        ? { borderTopColor: pass.accentHex === '#1849A9' ? 'var(--accent)' : 'var(--border-strong)', borderTopWidth: '3px' }
-                        : undefined
-                    }
-                    className={`rounded-[12px] border p-5 flex flex-col justify-between gap-4 ${
-                      pass.dark
-                        ? 'bg-[#161614] border-[#2B2E35] text-[#ECEEE9]'
-                        : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--text-primary)]'
-                    }`}
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`font-mono text-[10px] font-semibold ${
-                            pass.dark ? 'text-[#00E599]' : 'text-[var(--text-muted)]'
-                          }`}
-                        >
-                          {pass.badge}
-                        </span>
-                        <Award
-                          className={`w-4 h-4 ${
-                            pass.dark ? 'text-[#00E599]' : 'text-[var(--text-primary)]'
-                          }`}
-                          aria-hidden="true"
-                        />
+              <div className="lg:col-span-8">
+                <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+                  {CREDENTIAL_PASSES.map((item) => (
+                    <div
+                      key={item.id}
+                      className="py-5 sm:py-6 px-2 -mx-2 rounded-lg transition-colors hover:bg-[var(--bg-subtle)] grid grid-cols-1 sm:grid-cols-[84px_1fr_auto] items-baseline gap-2 sm:gap-6"
+                    >
+                      <span className="font-mono text-xs text-[var(--text-muted)]">
+                        {item.year}
+                      </span>
+
+                      <div className="space-y-1">
+                        <h4 className="font-display text-base sm:text-[17px] font-semibold text-[var(--text-primary)]">
+                          {item.title}
+                        </h4>
+                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                          <span className="font-medium text-[var(--text-primary)]">
+                            {item.issuer}
+                          </span>{' '}
+                          · {item.detail}
+                        </p>
                       </div>
-                      <h4 className="font-display text-base font-semibold">{pass.title}</h4>
-                      <p
-                        className={`text-xs font-medium ${
-                          pass.dark ? 'text-white/80' : 'text-[var(--text-secondary)]'
-                        }`}
-                      >
-                        {pass.issuer}
-                      </p>
-                      <p
-                        className={`text-xs leading-relaxed ${
-                          pass.dark ? 'text-white/70' : 'text-[var(--text-muted)]'
-                        }`}
-                      >
-                        {pass.detail}
-                      </p>
+
+                      <div className="sm:text-right pt-1 sm:pt-0">
+                        {item.isHonor ? (
+                          <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--accent)]">
+                            <span
+                              className="w-1.5 h-1.5 bg-[var(--accent)] shrink-0"
+                              aria-hidden="true"
+                            />
+                            {item.classification}
+                          </span>
+                        ) : (
+                          <span className="font-mono text-xs text-[var(--text-muted)]">
+                            {item.classification}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
