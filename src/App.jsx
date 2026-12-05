@@ -600,13 +600,13 @@ const ProjectImage = memo(function ProjectImage({ image }) {
 
   if (image.variant === 'portrait') {
     return (
-      <div className="rounded-[12px] border border-white/15 bg-black/20 p-5 sm:p-6 flex items-center justify-center">
+      <div className="rounded-[12px] border border-white/15 bg-black/20 p-4 sm:p-6 flex items-center justify-center">
         <img
           src={image.src}
           alt={image.alt}
           loading="lazy"
           onError={() => setHasError(true)}
-          className="max-h-[420px] w-auto object-contain rounded-[14px] shadow-2xl"
+          className="max-h-[380px] sm:max-h-[420px] w-auto object-contain rounded-[14px] shadow-2xl"
         />
       </div>
     );
@@ -615,14 +615,14 @@ const ProjectImage = memo(function ProjectImage({ image }) {
   return (
     <div
       style={image.bgHex ? { backgroundColor: image.bgHex } : undefined}
-      className="rounded-[12px] border border-white/15 overflow-hidden shadow-2xl"
+      className="aspect-[16/10] rounded-[12px] border border-white/15 overflow-hidden shadow-2xl"
     >
       <img
         src={image.src}
         alt={image.alt}
         loading="lazy"
         onError={() => setHasError(true)}
-        className="w-full h-auto block object-cover"
+        className="w-full h-full block object-cover"
       />
     </div>
   );
@@ -757,30 +757,30 @@ function CaseStudyPage({
   const { editorial } = study;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] hero-fade-in">
+    <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--text-primary)] hero-fade-in">
       {/* 1. Sticky Minimal Case Study Top Bar */}
       <header className="sticky top-0 z-40 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 min-h-[44px] px-3 -ml-3 rounded-[8px] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 -ml-2.5 rounded-[8px] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors shrink-0"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>All works</span>
           </button>
 
-          <p className="hidden md:block text-sm font-medium text-[var(--text-primary)] truncate max-w-md">
+          <p className="text-xs sm:text-sm font-medium text-[var(--text-primary)] truncate max-w-[140px] sm:max-w-md">
             {study.title}
           </p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-pressed={theme === 'dark'}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-medium hover:bg-[var(--bg-subtle)] transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-medium hover:bg-[var(--bg-subtle)] transition-colors"
             >
               {theme === 'dark' ? (
                 <>
@@ -799,7 +799,7 @@ function CaseStudyPage({
                 href={study.behanceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs sm:text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
               >
                 <span className="hidden sm:inline">View on Behance</span>
                 <span className="sm:hidden">Behance</span>
@@ -821,15 +821,40 @@ function CaseStudyPage({
         </div>
       </header>
 
+      {/* Mobile Sticky Section Jump-Bar */}
+      <nav
+        aria-label="Case study sections"
+        className="sticky top-[58px] z-30 lg:hidden bg-[var(--bg-canvas)]/95 backdrop-blur border-b border-[var(--border-hairline)]"
+      >
+        <div className="px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x">
+          {CASE_STUDY_SECTIONS.map((sec) => {
+            const isActive = activeSectionId === sec.id;
+            return (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className={`snap-start shrink-0 inline-flex items-center min-h-[36px] px-3 rounded-full text-xs font-medium transition-colors border ${
+                  isActive
+                    ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border-transparent'
+                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-hairline)]'
+                }`}
+              >
+                {sec.label}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+
       <main id="main-content" className="pb-20">
         {/* 2. Editorial Hero Header */}
-        <section className="pt-12 sm:pt-16 pb-10">
+        <section className="pt-10 sm:pt-16 pb-10">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-8">
             <div className="space-y-4 max-w-3xl">
               <p className="font-mono text-xs text-[var(--text-muted)]">
                 {editorial.metaLine}
               </p>
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
+              <h1 className="font-display text-[clamp(1.875rem,5.5vw,3.5rem)] [text-wrap:balance] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
                 {study.title}
               </h1>
               <p className="text-base sm:text-xl text-[var(--text-secondary)] leading-relaxed">
@@ -838,7 +863,7 @@ function CaseStudyPage({
             </div>
 
             {/* 4-Column Hairline-Ruled Metadata Ledger */}
-            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-t border-b border-[var(--border-hairline)]">
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 py-6 border-t border-b border-[var(--border-hairline)]">
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                   Role
@@ -1146,6 +1171,7 @@ const COLS = MAZE_TEMPLATE[0].length;
 
 const AdityaPacManArcade = memo(function AdityaPacManArcade() {
   const canvasRef = useRef(null);
+  const touchStartRef = useRef(null);
   const [status, setStatus] = useState('idle'); // 'idle' | 'playing' | 'won' | 'gameover'
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(0);
@@ -1190,8 +1216,10 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const parentWidth = canvas.parentElement ? canvas.parentElement.clientWidth : 720;
-    const cellSize = Math.max(10, Math.floor(parentWidth / COLS));
+    const parentWidth = canvas.parentElement
+      ? Math.min(canvas.parentElement.clientWidth, 540)
+      : 540;
+    const cellSize = Math.max(9, Math.floor(parentWidth / COLS));
     const width = cellSize * COLS;
     const height = cellSize * ROWS;
 
@@ -1381,6 +1409,27 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
     drawFrame();
   };
 
+  const handleTouchStart = (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchStartRef.current) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      setDirection(dx > 0 ? 1 : -1, 0);
+    } else {
+      setDirection(0, dy > 0 ? 1 : -1);
+    }
+  };
+
   return (
     <div className="mt-12 border border-[#27272A] rounded-[12px] bg-[#09090B] p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#27272A] font-mono text-xs">
@@ -1393,11 +1442,16 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
             BEST: <strong className="text-[#FFFFFF]">{highScore}</strong>
           </span>
         </div>
-        <span className="text-[#71717A]">Arrow keys or WASD</span>
+        <span className="text-[#71717A] hidden sm:inline">Arrow keys or WASD</span>
+        <span className="text-[#71717A] sm:hidden">Swipe or tap D-Pad</span>
       </div>
 
-      <div className="relative w-full overflow-hidden rounded-[8px] border border-[#1E293B] bg-[#09090B]">
-        <canvas ref={canvasRef} className="block mx-auto" />
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative w-full max-w-[540px] mx-auto overflow-hidden rounded-[8px] border border-[#1E293B] bg-[#09090B] touch-none"
+      >
+        <canvas ref={canvasRef} className="block mx-auto max-w-full h-auto" />
 
         {status !== 'playing' && (
           <div className="absolute inset-0 bg-[#09090B]/75 flex flex-col items-center justify-center gap-3 p-4 text-center">
@@ -1411,7 +1465,7 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
             <button
               type="button"
               onClick={handleStart}
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-[8px] bg-[#00E599] text-[#09090B] font-mono text-xs font-bold hover:bg-[#34D399] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[#00E599] text-[#09090B] font-mono text-xs font-bold hover:bg-[#34D399] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
             >
               {status === 'idle' ? (
                 <>
@@ -1430,21 +1484,21 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
       </div>
 
       {/* Touch D-Pad for Mobile */}
-      <div className="mt-4 flex sm:hidden flex-col items-center gap-1.5">
+      <div className="mt-4 flex sm:hidden flex-col items-center gap-2 select-none">
         <button
           type="button"
           aria-label="Move Up"
           onClick={() => setDirection(0, -1)}
-          className="w-11 h-11 rounded-[8px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A]"
+          className="w-12 h-12 rounded-[10px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A] active:scale-95 touch-manipulation"
         >
           <ChevronUp className="w-5 h-5" />
         </button>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Move Left"
             onClick={() => setDirection(-1, 0)}
-            className="w-11 h-11 rounded-[8px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A]"
+            className="w-12 h-12 rounded-[10px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A] active:scale-95 touch-manipulation"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -1452,7 +1506,7 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
             type="button"
             aria-label="Move Down"
             onClick={() => setDirection(0, 1)}
-            className="w-11 h-11 rounded-[8px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A]"
+            className="w-12 h-12 rounded-[10px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A] active:scale-95 touch-manipulation"
           >
             <ChevronDown className="w-5 h-5" />
           </button>
@@ -1460,7 +1514,7 @@ const AdityaPacManArcade = memo(function AdityaPacManArcade() {
             type="button"
             aria-label="Move Right"
             onClick={() => setDirection(1, 0)}
-            className="w-11 h-11 rounded-[8px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A]"
+            className="w-12 h-12 rounded-[10px] border border-[#27272A] bg-[#18181B] text-[#FFFFFF] flex items-center justify-center active:bg-[#27272A] active:scale-95 touch-manipulation"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -1509,6 +1563,21 @@ export default function PortfolioApp() {
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
+
+  // Lock body scroll & support Escape close when mobile drawer is open
+  useEffect(() => {
+    if (!isMobileNavOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isMobileNavOpen]);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -1568,7 +1637,7 @@ export default function PortfolioApp() {
   return (
     <div
       data-theme={theme}
-      className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent)] selection:text-[#FFFFFF] transition-colors duration-200"
+      className="min-h-[100dvh] overflow-x-clip pb-[env(safe-area-inset-bottom)] bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent)] selection:text-[#FFFFFF] transition-colors duration-200"
     >
       {/* Screen Reader Live Region for Theme & Clipboard Announcements */}
       <div role="status" aria-live="polite" className="sr-only">
@@ -1615,31 +1684,8 @@ export default function PortfolioApp() {
           to { opacity: 1; transform: translateY(0); }
         }
         .hero-fade-in { animation: heroFadeIn 0.4s ease-out both; }
-        @media (prefers-reduced-motion: reduce) {
-          html { scroll-behavior: auto; }
-          .hero-fade-in { animation: none; }
-        }
-        [data-theme="dark"] {
-          --bg-canvas: #111214;
-          --bg-surface: #191B1F;
-          --bg-subtle: #202329;
-          --text-primary: #ECEEE9;
-          --text-secondary: #B3B7B0;
-          --text-muted: #8F948C;
-          --border-hairline: #2B2E35;
-          --border-strong: #3E434D;
-          --accent: #6EA8FE;
-          --accent-hover: #93C0FF;
-          --btn-primary-bg: #ECEEE9;
-          --btn-primary-text: #111214;
-          --focus-ring: #6EA8FE;
-        }
-        html { scroll-behavior: smooth; }
-        @keyframes heroFadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .hero-fade-in { animation: heroFadeIn 0.4s ease-out both; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @media (prefers-reduced-motion: reduce) {
           html { scroll-behavior: auto; }
           .hero-fade-in { animation: none; }
@@ -1651,7 +1697,7 @@ export default function PortfolioApp() {
         }
         .font-display { font-family: 'General Sans', 'Plus Jakarta Sans', sans-serif; }
         .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
-        section, footer, [tabindex], a, button { scroll-margin-top: 88px; }
+        section, footer, [tabindex], a, button, [id^="cs-"] { scroll-margin-top: 112px; }
         :focus-visible {
           outline: 2px solid var(--focus-ring);
           outline-offset: 2px;
@@ -1753,73 +1799,94 @@ export default function PortfolioApp() {
               className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
               {theme === 'dark' ? (
-                <Sun className="w-5 h-5" aria-hidden="true" />
+                <Sun className="w-4 h-4" aria-hidden="true" />
               ) : (
-                <Moon className="w-5 h-5" aria-hidden="true" />
+                <Moon className="w-4 h-4" aria-hidden="true" />
               )}
             </button>
             <button
               type="button"
               onClick={() => setIsMobileNavOpen((prev) => !prev)}
-              aria-label={isMobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMobileNavOpen}
+              aria-label={isMobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
               className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
-              {isMobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileNavOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer with Backdrop Dismiss */}
         {isMobileNavOpen && (
-          <nav
-            className="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
-            aria-label="Mobile Navigation"
-          >
-            <div className="px-5 py-4 flex flex-col gap-2">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileNavOpen(false)}
-                  className="py-2.5 text-sm font-medium text-[var(--text-primary)]"
+          <>
+            <div
+              className="fixed inset-0 top-16 z-30 bg-black/45 md:hidden"
+              onClick={() => setIsMobileNavOpen(false)}
+              aria-hidden="true"
+            />
+            <nav
+              className="relative z-40 md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-xl"
+              aria-label="Mobile Navigation"
+            >
+              <div className="px-5 py-4 flex flex-col gap-1.5">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="min-h-[48px] flex items-center text-base font-medium text-[var(--text-primary)] border-b border-[var(--border-hairline)] last:border-b-0"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="mt-3 min-h-[48px] w-full rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-medium inline-flex items-center justify-center gap-2"
                 >
-                  {link.label}
+                  {emailCopied ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                      Email copied to clipboard
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      Copy {CONTACT.email}
+                    </>
+                  )}
+                </button>
+                <a
+                  href={CONTACT.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileNavOpen(false)}
+                  className="mt-1.5 inline-flex items-center justify-center gap-1.5 min-h-[48px] w-full rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
+                >
+                  View Resume (Google Drive)
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
-              ))}
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-medium"
-              >
-                {emailCopied ? 'Email copied to clipboard' : `Copy ${CONTACT.email}`}
-              </button>
-              <a
-                href={CONTACT.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMobileNavOpen(false)}
-                className="mt-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
-              >
-                View Resume (Google Drive)
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </nav>
+              </div>
+            </nav>
+          </>
         )}
       </header>
 
       <main id="main-content">
         {/* HERO SECTION */}
-        <section id="top" className="pt-12 pb-10 sm:pt-16 sm:pb-14">
+        <section id="top" className="pt-10 pb-10 sm:pt-16 sm:pb-14">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
             <div className="hero-fade-in">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-secondary)]">
-                <MapPin className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-                Aditya Mulawekar · B2B SaaS UI/UX Designer · {CONTACT.locationShort}
+                <MapPin className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <span>Aditya Mulawekar · B2B SaaS UI/UX Designer · {CONTACT.locationShort}</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-[74px] font-semibold tracking-[-0.04em] leading-[1.04] text-[var(--text-primary)] mt-5 max-w-4xl mx-auto">
+              <h1 className="font-display text-[clamp(2.125rem,6.5vw,4.25rem)] [text-wrap:balance] font-semibold tracking-[-0.04em] leading-[1.06] text-[var(--text-primary)] mt-5 max-w-4xl mx-auto">
                 Turning problems into solutions
               </h1>
 
@@ -1828,10 +1895,10 @@ export default function PortfolioApp() {
                 AI-accelerated product workflows for enterprise engineering and technical teams.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                 <a
                   href="#works"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
                 >
                   View Featured Works
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1839,7 +1906,7 @@ export default function PortfolioApp() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-medium hover:bg-[var(--bg-subtle)] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-medium hover:bg-[var(--bg-subtle)] transition-colors"
                 >
                   {emailCopied ? (
                     <>
@@ -1857,7 +1924,7 @@ export default function PortfolioApp() {
                   href={CONTACT.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[8px] text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 rounded-[8px] text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
                 >
                   <FileText className="w-4 h-4" aria-hidden="true" />
                   Resume
@@ -1979,11 +2046,11 @@ export default function PortfolioApp() {
                         ))}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                         <button
                           type="button"
                           onClick={() => handleOpenCaseStudy(study)}
-                          className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[#FFFFFF] text-[#161614] text-sm font-semibold hover:bg-[#F2F2EE] transition-colors"
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[#FFFFFF] text-[#161614] text-sm font-semibold hover:bg-[#F2F2EE] transition-colors"
                         >
                           Read Case Study
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1993,7 +2060,7 @@ export default function PortfolioApp() {
                             href={study.behanceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/30 text-[#FFFFFF] text-sm font-medium hover:bg-white/10 transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/30 text-[#FFFFFF] text-sm font-medium hover:bg-white/10 transition-colors"
                           >
                             View on Behance
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -2141,21 +2208,26 @@ export default function PortfolioApp() {
             </div>
 
             {/* Part B: Visual App Icon Toolkit Dock */}
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                   <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
                     Daily toolkit
                   </h3>
                   <p className="text-sm text-[var(--text-muted)] mt-1">
-                    Hover any tool to see how it fits into my product workflow.
+                    <span className="md:hidden">
+                      Tap any tool to see how it fits into my product workflow.
+                    </span>
+                    <span className="hidden md:inline">
+                      Hover or click any tool to see how it fits into my product workflow.
+                    </span>
                   </p>
                 </div>
 
                 <div
                   role="tablist"
                   aria-label="Filter toolkit by category"
-                  className="flex flex-wrap gap-1.5 p-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]"
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar max-w-full gap-1.5 p-1 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]"
                 >
                   {TOOL_CATEGORIES.map((cat) => (
                     <button
@@ -2164,7 +2236,7 @@ export default function PortfolioApp() {
                       role="tab"
                       aria-selected={activeToolCat === cat}
                       onClick={() => setActiveToolCat(cat)}
-                      className={`px-3 py-1.5 rounded-[7px] text-xs font-medium transition-colors ${
+                      className={`shrink-0 min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-[7px] text-xs font-medium transition-colors ${
                         activeToolCat === cat
                           ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -2176,7 +2248,18 @@ export default function PortfolioApp() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
+              {/* Live Readout placed above grid on mobile so taps give immediate feedback without scrolling */}
+              <div className="p-4 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <ToolAppIcon id={selectedTool.id} />
+                  <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                    How I use {selectedTool.name}:
+                  </span>
+                </div>
+                <p className="text-sm text-[var(--text-secondary)]">{selectedTool.usage}</p>
+              </div>
+
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2.5 sm:gap-3">
                 {visibleTools.map((tool) => {
                   const isSelected = tool.id === selectedTool.id;
                   return (
@@ -2187,95 +2270,17 @@ export default function PortfolioApp() {
                       onFocus={() => setSelectedToolId(tool.id)}
                       onClick={() => setSelectedToolId(tool.id)}
                       aria-pressed={isSelected}
-                      className={`p-3.5 rounded-[10px] border text-left flex flex-col items-center justify-center gap-2 transition-colors ${
+                      className={`min-h-[72px] p-3 rounded-[10px] border text-left flex flex-col items-center justify-center gap-2 transition-all active:scale-95 touch-manipulation ${
                         isSelected
-                          ? 'border-[var(--text-primary)] bg-[var(--bg-subtle)]'
+                          ? 'border-[var(--accent)] bg-[var(--bg-subtle)]'
                           : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
                       }`}
                     >
                       <ToolAppIcon id={tool.id} />
-                      <span className="text-xs font-medium text-[var(--text-primary)] text-center">
+                      <span className="text-xs font-medium text-[var(--text-primary)] text-center leading-tight">
                         {tool.name}
                       </span>
                     </button>
-                  );
-                })}
-              </div>
-
-              <div className="p-4 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] flex flex-col sm:flex-row sm:items-center gap-3">
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <ToolAppIcon id={selectedTool.id} />
-                  <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-                    How I use {selectedTool.name}:
-                  </span>
-                </div>
-                <p className="text-sm text-[var(--text-secondary)]">{selectedTool.usage}</p>
-              </div>
-            </div>
-
-            {/* Part C: Work Experience */}
-            <div className="space-y-5">
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
-                  Work experience
-                </h3>
-                <p className="text-sm text-[var(--text-muted)] mt-1">
-                  End-to-end B2B SaaS product design, accessibility audits, and Figma systems.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                {EXPERIENCE_TIMELINE.map((role) => {
-                  const isOpen = expandedRoleId === role.id;
-                  return (
-                    <div
-                      key={role.id}
-                      className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setExpandedRoleId(isOpen ? null : role.id)}
-                        aria-expanded={isOpen}
-                        className="w-full p-5 sm:p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--bg-subtle)] transition-colors"
-                      >
-                        <div>
-                          <div className="font-mono text-xs text-[var(--accent)] font-semibold">
-                            {role.period} · {role.location}
-                          </div>
-                          <h4 className="font-display text-xl font-semibold text-[var(--text-primary)] mt-1">
-                            {role.role}
-                          </h4>
-                          <p className="text-sm text-[var(--text-secondary)]">{role.org}</p>
-                        </div>
-                        <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] shrink-0">
-                          {isOpen ? 'Hide details' : 'View impact'}
-                          {isOpen ? (
-                            <ChevronUp className="w-4 h-4" aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                          )}
-                        </span>
-                      </button>
-
-                      {isOpen && (
-                        <div className="border-t border-[var(--border-hairline)]">
-                          <ul className="p-5 sm:p-6 space-y-2.5 bg-[var(--bg-subtle)]">
-                            {role.highlights.map((bullet) => (
-                              <li
-                                key={bullet}
-                                className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]"
-                              >
-                                <CheckCircle2
-                                  className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"
-                                  aria-hidden="true"
-                                />
-                                <span>{bullet}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
                   );
                 })}
               </div>
