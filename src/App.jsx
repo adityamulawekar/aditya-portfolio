@@ -967,7 +967,7 @@ const ProjectImage = memo(function ProjectImage({ image }) {
           alt={image.alt}
           loading="lazy"
           onError={() => setHasError(true)}
-          className="max-h-[380px] sm:max-h-[430px] w-auto object-contain rounded-[18px] shadow-2xl"
+          className="max-h-[380px] sm:max-h-[440px] w-auto object-contain rounded-[18px] shadow-2xl"
         />
       </div>
     );
@@ -976,14 +976,14 @@ const ProjectImage = memo(function ProjectImage({ image }) {
   return (
     <div
       style={image.bgHex ? { backgroundColor: image.bgHex } : undefined}
-      className="w-full aspect-[16/10] rounded-[12px] overflow-hidden border border-white/20 shadow-2xl"
+      className="w-full rounded-[12px] p-2 sm:p-3 overflow-hidden border border-white/20 bg-[var(--diag-surface)] shadow-2xl"
     >
       <img
         src={image.src}
         alt={image.alt}
         loading="lazy"
         onError={() => setHasError(true)}
-        className="w-full h-full object-cover object-top"
+        className="w-full h-auto block object-contain rounded-[8px]"
       />
     </div>
   );
@@ -1147,12 +1147,15 @@ const XmlShiftPipelineVisual = memo(function XmlShiftPipelineVisual({ caption })
       aria-label="Before and After XmlShift pipeline comparison showing reduction from 4 manual Click Next gates to an asynchronous zero-touch execution pipeline"
       className="space-y-3 pt-2"
     >
-      <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7 space-y-6">
+      <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--diag-surface)] p-5 sm:p-7 space-y-6">
         {/* BEFORE BAND — Horizontal Auto-Layout Pills */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626] dark:bg-[#F87171] shrink-0" aria-hidden="true" />
-            <p className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#DC2626] dark:text-[#F87171]">
+            <span
+              className="w-2 h-2 rounded-full bg-[var(--diag-danger-border)] shrink-0"
+              aria-hidden="true"
+            />
+            <p className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[var(--diag-danger-text)]">
               BEFORE: MANUAL STAGE-GATE WIZARD (HIGH FRICTION)
             </p>
           </div>
@@ -1160,10 +1163,10 @@ const XmlShiftPipelineVisual = memo(function XmlShiftPipelineVisual({ caption })
           <div className="flex flex-wrap items-center gap-2">
             {XMLSHIFT_BEFORE_STEPS.map((step) => (
               <React.Fragment key={step}>
-                <span className="inline-flex items-center px-3.5 py-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-primary)] whitespace-nowrap">
+                <span className="inline-flex items-center px-3.5 py-2 rounded-[8px] border border-[var(--diag-node-border)] bg-[var(--diag-node-bg)] text-xs font-semibold text-[var(--diag-node-text)] whitespace-nowrap">
                   {step}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#FEE2E2] dark:bg-[#450A0A] text-[#B91C1C] dark:text-[#FCA5A5] font-mono text-[11px] font-semibold whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[var(--diag-danger-pill-bg)] text-[var(--diag-danger-pill-text)] font-mono text-[11px] font-semibold whitespace-nowrap">
                   Click Next
                   <span aria-hidden="true">→</span>
                 </span>
@@ -1178,44 +1181,50 @@ const XmlShiftPipelineVisual = memo(function XmlShiftPipelineVisual({ caption })
         {/* AFTER BAND — 3 Full-Width Horizontal Auto-Layout Bars */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#059669] dark:bg-[#34D399] shrink-0" aria-hidden="true" />
-            <p className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#059669] dark:text-[#34D399]">
+            <span
+              className="w-2 h-2 rounded-full bg-[var(--diag-success-border)] shrink-0"
+              aria-hidden="true"
+            />
+            <p className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[var(--diag-success-text)]">
               AFTER: ASYNCHRONOUS ZERO-TOUCH PIPELINE (MY UX INTERVENTION)
             </p>
           </div>
 
           <div className="flex flex-col">
             {/* Band 1: Guardrailed Upload */}
-            <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-4 py-3.5 rounded-[10px] border-[1.5px] border-[#93C5FD] dark:border-[#2563EB] bg-[#EFF6FF] dark:bg-[#172554]/50">
-              <p className="text-sm font-bold text-[#1E3A8A] dark:text-[#BFDBFE]">
+            <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-4 py-3.5 rounded-[10px] border-[1.5px] border-[var(--diag-info-border)] bg-[var(--diag-info-bg)]">
+              <p className="text-sm font-bold text-[var(--diag-info-text)]">
                 1. Guardrailed Upload
               </p>
-              <p className="font-mono text-xs text-[#1D4ED8] dark:text-[#93C5FD]">
+              <p className="font-mono text-xs font-medium text-[var(--diag-info-subtext)]">
                 Single click triggers full run
               </p>
             </div>
 
             {/* Hairline Connector 1 */}
-            <div className="flex justify-center py-1.5 text-[var(--accent)]" aria-hidden="true">
+            <div
+              className="flex justify-center py-1.5 text-[var(--diag-info-border)]"
+              aria-hidden="true"
+            >
               <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.75">
                 <path d="M8 2v12m-4-4 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
 
             {/* Band 2: Auto-Chained Execution */}
-            <div className="w-full px-4 py-4 rounded-[10px] border border-[#1E293B] dark:border-[#334155] bg-[#0F172A] dark:bg-[#0B1120] space-y-2.5">
+            <div className="w-full px-4 py-4 rounded-[10px] border-[1.5px] border-[var(--diag-exec-border)] bg-[var(--diag-exec-bg)] space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-bold text-[#38BDF8]">
+                <p className="text-sm font-bold text-[var(--diag-exec-title)]">
                   2. Auto-Chained Execution
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {XMLSHIFT_CHAIN_STAGES.map((stage, idx) => (
                     <React.Fragment key={stage}>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-[5px] bg-[#1E293B] border border-[#334155] font-mono text-[11px] font-medium text-[#E2E8F0] whitespace-nowrap">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-[5px] bg-[#1E293B] border border-[#475569] font-mono text-[11px] font-medium text-[var(--diag-exec-sub)] whitespace-nowrap">
                         {stage}
                       </span>
                       {idx < XMLSHIFT_CHAIN_STAGES.length - 1 && (
-                        <span className="font-mono text-[11px] text-[#38BDF8]" aria-hidden="true">
+                        <span className="font-mono text-[11px] text-[var(--diag-exec-title)]" aria-hidden="true">
                           →
                         </span>
                       )}
@@ -1224,30 +1233,33 @@ const XmlShiftPipelineVisual = memo(function XmlShiftPipelineVisual({ caption })
                 </div>
               </div>
 
-              <p className="text-xs text-[#CBD5E1] leading-relaxed">
+              <p className="text-xs text-[var(--diag-exec-sub)] leading-relaxed">
                 Live Activity Log (INFO / OK / WARN) + Progressive Stage Report Downloads
               </p>
 
               <div className="pt-0.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#052E16]/80 border border-[#16A34A]/40 font-mono text-[11px] font-semibold text-[#4ADE80]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#052E16] border border-[#22C55E]/50 font-mono text-[11px] font-semibold text-[var(--diag-exec-note)]">
                   Emergency &ldquo;Stop Migration&rdquo; preserves user control
                 </span>
               </div>
             </div>
 
             {/* Hairline Connector 2 */}
-            <div className="flex justify-center py-1.5 text-[#059669] dark:text-[#34D399]" aria-hidden="true">
+            <div
+              className="flex justify-center py-1.5 text-[var(--diag-success-border)]"
+              aria-hidden="true"
+            >
               <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.75">
                 <path d="M8 2v12m-4-4 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
 
             {/* Band 3: GitHub & Telemetry */}
-            <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-4 py-3.5 rounded-[10px] border-[1.5px] border-[#86EFAC] dark:border-[#059669] bg-[#F0FDF4] dark:bg-[#052E16]/50">
-              <p className="text-sm font-bold text-[#14532D] dark:text-[#BBF7D0]">
+            <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-4 py-3.5 rounded-[10px] border-[1.5px] border-[var(--diag-success-border)] bg-[var(--diag-success-bg)]">
+              <p className="text-sm font-bold text-[var(--diag-success-text)]">
                 3. GitHub &amp; Telemetry
               </p>
-              <p className="font-mono text-xs text-[#15803D] dark:text-[#86EFAC]">
+              <p className="font-mono text-xs font-medium text-[var(--diag-success-subtext)]">
                 Download DITA or Commit to Repo
               </p>
             </div>
@@ -1283,7 +1295,7 @@ const SafeRideStatusBadge = memo(function SafeRideStatusBadge({ status, brand })
     return (
       <span
         aria-label={`${brand}: Supported`}
-        className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#1D4ED8] dark:bg-[#6EA8FE] text-[#FFFFFF] dark:text-[#0B1120]"
+        className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--diag-check-bg)] text-[var(--diag-check-fg)]"
       >
         <Check className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="sr-only">Supported</span>
@@ -1294,7 +1306,7 @@ const SafeRideStatusBadge = memo(function SafeRideStatusBadge({ status, brand })
     return (
       <span
         aria-label={`${brand}: Partial support`}
-        className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#D97706] dark:bg-[#F59E0B] text-[#FFFFFF] dark:text-[#111214] font-mono text-xs font-bold"
+        className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--diag-warn-bg)] text-[var(--diag-warn-fg)] font-mono text-xs font-bold"
       >
         <span aria-hidden="true">~</span>
         <span className="sr-only">Partial</span>
@@ -1303,11 +1315,11 @@ const SafeRideStatusBadge = memo(function SafeRideStatusBadge({ status, brand })
   }
   return (
     <span
-      aria-label={`${brand}: Not available`}
-      className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#DC2626] dark:bg-[#EF4444] text-[#FFFFFF]"
+      aria-label={`${brand}: Missing`}
+      className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--diag-cross-bg)] text-[var(--diag-cross-fg)]"
     >
       <X className="w-3.5 h-3.5" aria-hidden="true" />
-      <span className="sr-only">Not available</span>
+      <span className="sr-only">Missing</span>
     </span>
   );
 });
@@ -1319,11 +1331,11 @@ const SafeRideComparisonVisual = memo(function SafeRideComparisonVisual({ captio
       aria-label="Safety Feature Comparison across Uber, Ola, Rapido, and SafeRide Concept"
       className="space-y-3 pt-2"
     >
-      <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-5">
+      <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--diag-surface)] p-4 sm:p-6 space-y-5">
         {/* Header + Status Legend */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-full bg-[#1D4ED8]/10 dark:bg-[#6EA8FE]/15 text-[#1D4ED8] dark:text-[#6EA8FE] inline-flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-full bg-[var(--diag-icon-pill-bg)] text-[var(--diag-icon-pill-fg)] inline-flex items-center justify-center shrink-0">
               <SafeRideShieldSVG className="w-4 h-4" />
             </span>
             <div>
@@ -1338,16 +1350,16 @@ const SafeRideComparisonVisual = memo(function SafeRideComparisonVisual({ captio
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)] font-mono">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] dark:bg-[#6EA8FE]" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--diag-check-bg)]" aria-hidden="true" />
               Supported
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D97706] dark:bg-[#F59E0B]" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--diag-warn-bg)] border border-[var(--diag-warn-fg)]/20" aria-hidden="true" />
               Partial
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] dark:bg-[#EF4444]" aria-hidden="true" />
-              Not available
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--diag-cross-bg)]" aria-hidden="true" />
+              Missing
             </span>
           </div>
         </div>
@@ -1374,15 +1386,17 @@ const SafeRideComparisonVisual = memo(function SafeRideComparisonVisual({ captio
                 </th>
                 <th scope="col" className="py-3 px-2 text-center">
                   <div className="inline-flex flex-col items-center gap-1">
-                    <RapidoLogoSVG className="h-5 w-auto" />
+                    <span className="inline-flex rounded-full ring-1 ring-[var(--border-hairline)]">
+                      <RapidoLogoSVG className="h-5 w-auto" />
+                    </span>
                     <span className="sr-only">Rapido</span>
                   </div>
                 </th>
                 <th
                   scope="col"
-                  className="py-3 px-3 text-center rounded-t-[10px] bg-[#1D4ED8]/[0.06] dark:bg-[#6EA8FE]/[0.10] border-t border-x border-[#1D4ED8]/20 dark:border-[#6EA8FE]/25"
+                  className="py-3 px-3 text-center rounded-t-[10px] bg-[var(--diag-info-bg)] border-t border-x border-[var(--diag-info-border)]/40"
                 >
-                  <div className="inline-flex items-center justify-center gap-1.5 text-[#1D4ED8] dark:text-[#6EA8FE]">
+                  <div className="inline-flex items-center justify-center gap-1.5 text-[var(--diag-icon-pill-fg)]">
                     <SafeRideShieldSVG className="w-4 h-4 shrink-0" />
                     <span className="font-display text-xs font-bold">SafeRide</span>
                   </div>
@@ -1407,7 +1421,7 @@ const SafeRideComparisonVisual = memo(function SafeRideComparisonVisual({ captio
                       <SafeRideStatusBadge status={row.rapido} brand="Rapido" />
                     </td>
                     <td
-                      className={`py-3 px-3 text-center bg-[#1D4ED8]/[0.06] dark:bg-[#6EA8FE]/[0.10] border-x border-[#1D4ED8]/20 dark:border-[#6EA8FE]/25 ${
+                      className={`py-3 px-3 text-center bg-[var(--diag-info-bg)] border-x border-[var(--diag-info-border)]/40 ${
                         isLast ? 'rounded-b-[10px] border-b' : ''
                       }`}
                     >
@@ -1425,9 +1439,9 @@ const SafeRideComparisonVisual = memo(function SafeRideComparisonVisual({ captio
           {SAFERIDE_FEATURES.map((row) => (
             <div
               key={row.id}
-              className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3.5 space-y-3"
+              className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--diag-node-bg)] p-3.5 space-y-3"
             >
-              <p className="text-sm font-semibold text-[var(--text-primary)]">
+              <p className="text-sm font-semibold text-[var(--diag-node-text)]">
                 {row.label}
               </p>
               <div className="grid grid-cols-4 gap-2 items-center">
@@ -1440,10 +1454,12 @@ const SafeRideComparisonVisual = memo(function SafeRideComparisonVisual({ captio
                   <SafeRideStatusBadge status={row.ola} brand="Ola" />
                 </div>
                 <div className="flex flex-col items-center gap-1.5">
-                  <RapidoLogoSVG className="h-4 w-auto" />
+                  <span className="inline-flex rounded-full ring-1 ring-[var(--border-hairline)]">
+                    <RapidoLogoSVG className="h-4 w-auto" />
+                  </span>
                   <SafeRideStatusBadge status={row.rapido} brand="Rapido" />
                 </div>
-                <div className="flex flex-col items-center gap-1.5 py-1 rounded-[8px] bg-[#1D4ED8]/[0.08] dark:bg-[#6EA8FE]/[0.12] text-[#1D4ED8] dark:text-[#6EA8FE]">
+                <div className="flex flex-col items-center gap-1.5 py-1.5 rounded-[8px] bg-[var(--diag-info-bg)] border border-[var(--diag-info-border)]/40 text-[var(--diag-icon-pill-fg)]">
                   <SafeRideShieldSVG className="w-4 h-4" />
                   <SafeRideStatusBadge status={row.saferide} brand="SafeRide" />
                 </div>
@@ -1473,7 +1489,7 @@ const PrestoAuditImageVisual = memo(function PrestoAuditImageVisual({ caption })
       aria-label="Annotated heuristic audit of the original Presto Assistant screen"
       className="space-y-3 pt-2"
     >
-      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--diag-surface)] p-2 sm:p-3 overflow-hidden">
         {hasError ? (
           <div className="w-full aspect-[16/10] bg-[var(--bg-subtle)] p-6 flex flex-col items-center justify-center text-center gap-2.5 text-[var(--text-secondary)]">
             <ImageIcon className="w-7 h-7 opacity-70" aria-hidden="true" />
@@ -1490,7 +1506,7 @@ const PrestoAuditImageVisual = memo(function PrestoAuditImageVisual({ caption })
             alt="Annotated heuristic audit of the original Presto Assistant screen highlighting the missing dark mode switch and lack of prompt starter help"
             loading="lazy"
             onError={() => setHasError(true)}
-            className="w-full h-auto block object-contain"
+            className="w-full h-auto block object-contain rounded-[8px]"
           />
         )}
       </div>
@@ -2585,6 +2601,81 @@ export default function PortfolioApp() {
           --btn-primary-bg: #161614;
           --btn-primary-text: #FBFBF9;
           --focus-ring: #1849A9;
+          --diag-surface: #FFFFFF;
+          --diag-node-bg: #F3F4F6;
+          --diag-node-border: #64748B;
+          --diag-node-text: #0F172A;
+          --diag-danger-bg: #FEF2F2;
+          --diag-danger-border: #DC2626;
+          --diag-danger-text: #991B1B;
+          --diag-danger-pill-bg: #B91C1C;
+          --diag-danger-pill-text: #FFFFFF;
+          --diag-info-bg: #EFF6FF;
+          --diag-info-border: #2563EB;
+          --diag-info-text: #1E3A8A;
+          --diag-info-subtext: #1D4ED8;
+          --diag-exec-bg: #0F172A;
+          --diag-exec-border: #334155;
+          --diag-exec-title: #7DD3FC;
+          --diag-exec-sub: #E2E8F0;
+          --diag-exec-note: #86EFAC;
+          --diag-success-bg: #ECFDF5;
+          --diag-success-border: #059669;
+          --diag-success-text: #065F46;
+          --diag-success-subtext: #047857;
+          --diag-check-bg: #1D4ED8;
+          --diag-check-fg: #FFFFFF;
+          --diag-cross-bg: #B91C1C;
+          --diag-cross-fg: #FFFFFF;
+          --diag-warn-bg: #FACC15;
+          --diag-warn-fg: #1C1917;
+          --diag-icon-pill-bg: #E0E7FF;
+          --diag-icon-pill-fg: #1E3A8A;
+        }
+        [data-theme="dark"] {
+          --bg-canvas: #111214;
+          --bg-surface: #181A1E;
+          --bg-subtle: #202329;
+          --text-primary: #ECEEE9;
+          --text-secondary: #A1A5AE;
+          --text-muted: #8F948C;
+          --border-hairline: #272A30;
+          --border-strong: #3E434D;
+          --accent: #6EA8FE;
+          --accent-hover: #93C0FF;
+          --btn-primary-bg: #ECEEE9;
+          --btn-primary-text: #111214;
+          --focus-ring: #6EA8FE;
+          --diag-surface: #16181D;
+          --diag-node-bg: #1E222B;
+          --diag-node-border: #475569;
+          --diag-node-text: #F1F5F9;
+          --diag-danger-bg: #2D1215;
+          --diag-danger-border: #F87171;
+          --diag-danger-text: #FCA5A5;
+          --diag-danger-pill-bg: #DC2626;
+          --diag-danger-pill-text: #FFFFFF;
+          --diag-info-bg: #132038;
+          --diag-info-border: #60A5FA;
+          --diag-info-text: #BFDBFE;
+          --diag-info-subtext: #93C5FD;
+          --diag-exec-bg: #162032;
+          --diag-exec-border: #38BDF8;
+          --diag-exec-title: #BAE6FD;
+          --diag-exec-sub: #E2E8F0;
+          --diag-exec-note: #86EFAC;
+          --diag-success-bg: #0B2920;
+          --diag-success-border: #34D399;
+          --diag-success-text: #A7F3D0;
+          --diag-success-subtext: #6EE7B7;
+          --diag-check-bg: #60A5FA;
+          --diag-check-fg: #0B1120;
+          --diag-cross-bg: #F87171;
+          --diag-cross-fg: #111214;
+          --diag-warn-bg: #FACC15;
+          --diag-warn-fg: #1C1917;
+          --diag-icon-pill-bg: #1E2A4A;
+          --diag-icon-pill-fg: #BFDBFE;
         }
         [data-theme="dark"] {
           --bg-canvas: #111214;
