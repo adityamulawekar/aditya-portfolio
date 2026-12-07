@@ -727,7 +727,7 @@ const WORK_EXPERIENCE = [
     id: 'metapercept',
     role: 'UI/UX Designer',
     company: 'Metapercept Technology Services',
-    period: 'Jul 2025 – Feb 2026',
+    period: 'Jul 2025 – Oct 2026',
     location: 'Pune, India',
     summary:
       'Owned end-to-end UI/UX design across enterprise B2B SaaS documentation and AI-assisted product workflows, pairing Figma Auto Layout systems with WCAG 2.1 AA accessibility standards.',
@@ -746,7 +746,7 @@ const EDUCATION_DOSSIERS = [
     institution: 'Savitribai Phule Pune University (SPPU)',
     location: 'Pune, India',
     scoreValue: '7.38',
-    scoreCaption: 'CGPA · 2021–2025',
+    scoreCaption: 'CGPA · 2021–2024',
     campusNote: 'Campus activity: Served as President of the college Cultural Club.',
   },
   {
