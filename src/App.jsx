@@ -187,7 +187,7 @@ const FEATURED_CASE_STUDIES = [
     slug: 'xmlshift',
     signalTag: 'End-to-End B2B SaaS · Flagship',
     title: 'XmlShift — Enterprise B2B SaaS Workflow',
-    role: 'Sole UI/UX Designer & Interactive Frontend Simulation · Research, IA, Pipeline UX, Design System',
+    role: 'Sole UI/UX Designer · Research, IA, Pipeline UX, Design System',
     summary:
       'Technical writers faced a fragmented, black-box pipeline when converting HTML and DOCX files into DITA XML. I designed a single-click automated pipeline with real-time 6-stage visibility.',
     bgHex: '#12398A',
@@ -197,7 +197,7 @@ const FEATURED_CASE_STUDIES = [
       'https://www.behance.net/gallery/258050741/XmlShift-Enterprise-B2B-SaaS-Workflow',
     liveDemoUrl: 'https://xmlshift-demo-two.vercel.app/',
     liveDemoNote:
-      'Client-side React & TypeScript simulation built with preloaded sample .docx files to test the zero-touch 6-stage pipeline, live activity log, and emergency stop control in a real browser.',
+      'Test the zero-touch pipeline, live activity log, and emergency stop control in a real browser using preloaded sample .docx files.',
     isConfidential: false,
     image: {
       src: '/images/1.jpg',
@@ -3944,7 +3944,7 @@ export default function PortfolioApp() {
                       <span>NDA Company Project · Walkthrough on Request</span>
                       <a
                         href="#contact"
-                        className="inline-flex items-center gap-1.5 text-[#FFFFFF] underline underline-offset-4 hover:text-white/80 transition-colors"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] rounded-[6px] text-[#FFFFFF] underline underline-offset-4 hover:text-white/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                       >
                         Request private walkthrough
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -3959,11 +3959,41 @@ export default function PortfolioApp() {
                   >
                     {/* Left Column */}
                     <div className="lg:col-span-6 space-y-5">
+                      <div className="inline-flex items-center px-2.5 py-1 rounded-[6px] bg-white/10 border border-white/15 font-mono text-[11px] text-white/90">
+                        {study.signalTag}
+                      </div>
+
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] leading-tight">
+                          {study.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/75 mt-2">
+                          {study.role}
+                        </p>
+                      </div>
+
+                      <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
+                        {study.summary}
+                      </p>
+
+                      <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/15">
+                        {study.metrics.map((m) => (
+                          <div key={m.label}>
+                            <div className="font-mono text-lg sm:text-2xl font-semibold">
+                              {m.value}
+                            </div>
+                            <div className="text-xs text-white/90 mt-1">
+                              {m.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
                       <div className="flex flex-wrap items-center gap-3 pt-1">
                         <button
                           type="button"
                           onClick={() => handleOpenCaseStudy(study)}
-                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[#FFFFFF] text-[#161614] text-sm font-semibold hover:bg-[#F2F2EE] transition-colors"
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[8px] bg-[#FFFFFF] text-[#161614] text-sm font-semibold hover:bg-[#F2F2EE] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                         >
                           Read Case Study
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -3974,8 +4004,8 @@ export default function PortfolioApp() {
                               href={study.liveDemoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Open ${study.title} live frontend demo (opens in a new tab)`}
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/35 bg-white/10 text-[#FFFFFF] text-sm font-medium hover:bg-white/20 transition-colors"
+                              aria-label="Open XmlShift live frontend demo (opens in a new tab)"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/40 bg-white/15 text-[#FFFFFF] text-sm font-medium hover:bg-white/25 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                             >
                               <span>Open Live Demo</span>
                               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -3985,9 +4015,9 @@ export default function PortfolioApp() {
                                 href={study.behanceUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1 min-h-[44px] px-2 text-sm font-medium text-white/85 hover:text-[#FFFFFF] underline underline-offset-4 transition-colors"
+                                className="inline-flex items-center justify-center gap-1 min-h-[44px] px-2 rounded-[6px] text-sm font-medium text-white/90 hover:text-white underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                               >
-                                Behance
+                                View on Behance
                                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                               </a>
                             )}
@@ -3998,7 +4028,7 @@ export default function PortfolioApp() {
                               href={study.behanceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/30 text-[#FFFFFF] text-sm font-medium hover:bg-white/10 transition-colors"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/30 text-[#FFFFFF] text-sm font-medium hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                             >
                               View on Behance
                               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
