@@ -703,6 +703,34 @@ const TOOLS_DATA = [
       'Fast stakeholder decks, sprint summary visuals, and non-design team templates.',
   },
   {
+    id: 'react',
+    name: 'React',
+    category: 'Front-End',
+    usage:
+      'Building interactive component architectures, state-driven UI flows, this portfolio, and the live XmlShift frontend simulation.',
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    category: 'Front-End',
+    usage:
+      'Writing type-safe UI components, predictable state models, and cleaner design-to-engineering handoffs.',
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    category: 'Front-End',
+    usage:
+      'Translating Figma spacing, typography, and Light/Dark WCAG design tokens into responsive production layouts.',
+  },
+  {
+    id: 'github',
+    name: 'Git & GitHub',
+    category: 'Front-End',
+    usage:
+      'Version control, managing component iterations, and deploying live frontend prototypes directly to Vercel.',
+  },
+  {
     id: 'html5',
     name: 'HTML5',
     category: 'Front-End',
@@ -905,6 +933,49 @@ const ToolAppIcon = memo(function ToolAppIcon({ id }) {
           </defs>
           <circle cx="40" cy="40" r="40" fill="url(#canvaGradPortfolio)" />
           <path fill="#fff" d="M57.27 48.205c-.331 0-.622.279-.924.888c-3.414 6.922-9.31 11.82-16.133 11.82c-7.89 0-12.776-7.122-12.776-16.96c0-16.668 9.286-26.304 17.443-26.304c3.811 0 6.139 2.395 6.139 6.207c0 4.524-2.57 6.919-2.57 8.514c0 .716.445 1.15 1.328 1.15c3.55 0 7.715-4.078 7.715-9.84c0-5.585-4.862-9.691-13.018-9.691c-13.48 0-25.46 12.497-25.46 29.788c0 13.384 7.643 22.23 19.436 22.23c12.517 0 19.754-12.454 19.754-16.497c0-.895-.457-1.305-.935-1.305" />
+        </svg>
+      );
+    case 'react':
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 shrink-0" viewBox="-12 -11 24 22" aria-hidden="true">
+          <circle cx="0" cy="0" r="2.05" fill="#087EA4" />
+          <g stroke="#087EA4" strokeWidth="1" fill="none">
+            <ellipse rx="11" ry="4.2" />
+            <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+            <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+          </g>
+        </svg>
+      );
+    case 'typescript':
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 shrink-0" viewBox="0 0 128 128" aria-hidden="true">
+          <rect x="4" y="4" width="120" height="120" rx="16" fill="#3178C6" />
+          <path
+            fill="#FFFFFF"
+            d="M27 64h44v9.6H55v41.4H43V73.6H27V64zm50.4 39.2c3.5 2.4 8.3 4.2 13.4 4.2 5.2 0 8.2-2.1 8.2-5.4 0-3.2-2.4-4.9-8.8-7.1-9.4-3.2-15.2-7.8-15.2-15.9 0-9.1 7.6-15.7 19.2-15.7 5.7 0 10.6 1.3 14 3.1l-2.8 9.2c-2.6-1.4-6.7-2.8-11.3-2.8-4.7 0-7.5 2-7.5 4.8 0 3.1 2.8 4.6 9.5 7 9.9 3.6 14.7 8.4 14.7 16.5 0 9.4-7.2 16.2-20.5 16.2-6.1 0-12.1-1.6-15.7-3.8l2.8-10.3z"
+          />
+        </svg>
+      );
+    case 'tailwind':
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 shrink-0" viewBox="0 0 54 33" aria-hidden="true">
+          <path
+            fill="#06B6D4"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M27 0c-7.2 0-11.7 3.6-13.5 10.8 2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C30.744 13.09 33.808 16.2 40.5 16.2c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C36.756 3.11 33.692 0 27 0zM13.5 16.2C6.3 16.2 1.8 19.8 0 27c2.7-3.6 5.85-4.95 9.45-4.05 2.054.514 3.522 2.004 5.147 3.653C17.244 29.29 20.308 32.4 27 32.4c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C23.256 19.31 20.192 16.2 13.5 16.2z"
+          />
+        </svg>
+      );
+    case 'github':
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 shrink-0 text-[var(--text-primary)]" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.09.73-.28.73-.55v-1.84c-3.03.64-3.67-1.46-3.67-1.46-.55-1.29-1.28-1.65-1.28-1.65-.92-.65.1-.65.1-.65 1.1 0 1.73 1.1 1.73 1.1.92 1.65 2.57 1.2 3.21.92a2 2 0 0 1 .64-1.47c-2.47-.27-5.04-1.19-5.04-5.5 0-1.1.46-2.1 1.2-2.84a3.76 3.76 0 0 1 0-2.93s.91-.28 3.11 1.1c1.8-.49 3.7-.49 5.5 0 2.1-1.38 3.02-1.1 3.02-1.1a3.76 3.76 0 0 1 0 2.93c.83.74 1.2 1.74 1.2 2.94 0 4.21-2.57 5.13-5.04 5.4.45.37.82.92.82 2.02v3.03c0 .27.1.64.73.55A11 11 0 0 0 12 1.27"
+          />
         </svg>
       );
     case 'html5':
@@ -4228,7 +4299,7 @@ export default function PortfolioApp() {
                 <p className="text-sm text-[var(--text-secondary)]">{selectedTool.usage}</p>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 sm:gap-3">
                 {visibleTools.map((tool) => {
                   const isSelected = tool.id === selectedTool.id;
                   return (
