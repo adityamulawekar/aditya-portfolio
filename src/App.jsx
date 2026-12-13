@@ -187,7 +187,7 @@ const FEATURED_CASE_STUDIES = [
     slug: 'xmlshift',
     signalTag: 'End-to-End B2B SaaS · Flagship',
     title: 'XmlShift — Enterprise B2B SaaS Workflow',
-    role: 'Sole UI/UX Designer · Research, IA, Pipeline UX, Design System',
+    role: 'Sole UI/UX Designer & Interactive Frontend Simulation · Research, IA, Pipeline UX, Design System',
     summary:
       'Technical writers faced a fragmented, black-box pipeline when converting HTML and DOCX files into DITA XML. I designed a single-click automated pipeline with real-time 6-stage visibility.',
     bgHex: '#12398A',
@@ -195,6 +195,9 @@ const FEATURED_CASE_STUDIES = [
     stickyTop: 'lg:top-[84px]',
     behanceUrl:
       'https://www.behance.net/gallery/258050741/XmlShift-Enterprise-B2B-SaaS-Workflow',
+    liveDemoUrl: 'https://xmlshift-demo-two.vercel.app/',
+    liveDemoNote:
+      'Client-side React & TypeScript simulation built with preloaded sample .docx files to test the zero-touch 6-stage pipeline, live activity log, and emergency stop control in a real browser.',
     isConfidential: false,
     image: {
       src: '/images/1.jpg',
@@ -214,16 +217,16 @@ const FEATURED_CASE_STUDIES = [
       thesis:
         'Turning a manual 5-gate XML conversion wizard into a zero-touch automated pipeline with live stage telemetry.',
       ledger: {
-        role: 'Sole UI/UX Designer',
+        role: 'Sole UI/UX Designer & Frontend Simulation',
         timeline: 'Jul 2025 – Feb 2026',
-        platformTools: 'Web SaaS · Figma, WCAG 2.1 AA',
+        platformTools: 'Web SaaS · Figma, React, WCAG 2.1 AA',
         primaryOutcome: '~75% faster workflow',
       },
       overview: {
         summary:
           'XmlShift is an enterprise B2B SaaS platform that converts legacy Microsoft Word (DOCX) and HTML specifications into structured OASIS DITA 1.3 XML. I worked as the sole UI/UX designer embedded with a product manager and backend/front-end engineering team.',
         details: [
-          'My role: I owned user research, information architecture, end-to-end pipeline UX, Figma Auto Layout design system, and front-end QA.',
+          'My role: I owned user research, information architecture, end-to-end pipeline UX, Figma Auto Layout design system, front-end QA, and built the standalone interactive React frontend simulation.',
           'Team context: Collaborated directly with 1 Product Manager, 2 Backend XML Engineers, and 2 Front-End Engineers.',
           'Tools & Timeline: Figma, WCAG 2.1 AA contrast tooling, and interactive prototypes over Jul 2025 – Feb 2026.',
         ],
@@ -727,7 +730,7 @@ const WORK_EXPERIENCE = [
     id: 'metapercept',
     role: 'UI/UX Designer',
     company: 'Metapercept Technology Services',
-    period: 'Jul 2025 – Oct 2026',
+    period: 'Jul 2025 – Feb 2026',
     location: 'Pune, India',
     summary:
       'Owned end-to-end UI/UX design across enterprise B2B SaaS documentation and AI-assisted product workflows, pairing Figma Auto Layout systems with WCAG 2.1 AA accessibility standards.',
@@ -746,7 +749,7 @@ const EDUCATION_DOSSIERS = [
     institution: 'Savitribai Phule Pune University (SPPU)',
     location: 'Pune, India',
     scoreValue: '7.38',
-    scoreCaption: 'CGPA · 2021–2024',
+    scoreCaption: 'CGPA · 2021–2025',
     campusNote: 'Campus activity: Served as President of the college Cultural Club.',
   },
   {
@@ -1828,17 +1831,44 @@ function CaseStudyPage({
                 </>
               )}
             </button>
-            {study.behanceUrl && (
-              <a
-                href={study.behanceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs sm:text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
-              >
-                <span className="hidden sm:inline">View on Behance</span>
-                <span className="sm:hidden">Behance</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+            {study.liveDemoUrl ? (
+              <>
+                <a
+                  href={study.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${study.title} live frontend demo (opens in a new tab)`}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs sm:text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
+                >
+                  <span className="hidden sm:inline">Open Live Demo</span>
+                  <span className="sm:hidden">Live Demo</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                {study.behanceUrl && (
+                  <a
+                    href={study.behanceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs sm:text-sm font-medium hover:bg-[var(--bg-subtle)] transition-colors"
+                  >
+                    Behance
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </>
+            ) : (
+              study.behanceUrl && (
+                <a
+                  href={study.behanceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[8px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs sm:text-sm font-medium hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
+                >
+                  <span className="hidden sm:inline">View on Behance</span>
+                  <span className="sm:hidden">Behance</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )
             )}
           </div>
         </div>
@@ -1977,17 +2007,31 @@ function CaseStudyPage({
                 })}
               </nav>
 
-              {study.behanceUrl && (
-                <div className="pt-5 border-t border-[var(--border-hairline)]">
-                  <a
-                    href={study.behanceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[var(--accent)] hover:underline underline-offset-4"
-                  >
-                    Open full deck on Behance
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
+              {(study.liveDemoUrl || study.behanceUrl) && (
+                <div className="pt-5 border-t border-[var(--border-hairline)] space-y-2.5">
+                  {study.liveDemoUrl && (
+                    <a
+                      href={study.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${study.title} live frontend demo (opens in a new tab)`}
+                      className="flex items-center gap-1.5 text-xs font-mono font-medium text-[var(--accent)] hover:underline underline-offset-4"
+                    >
+                      Open live frontend demo
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  )}
+                  {study.behanceUrl && (
+                    <a
+                      href={study.behanceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-xs font-mono font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline underline-offset-4"
+                    >
+                      Open full deck on Behance
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               )}
             </aside>
@@ -2178,6 +2222,30 @@ function CaseStudyPage({
                     </figcaption>
                   )}
                 </figure>
+
+                {study.liveDemoUrl && (
+                  <div className="mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5">
+                    <div className="space-y-1 max-w-xl">
+                      <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                        Interactive Frontend Simulation
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {study.liveDemoNote}
+                      </p>
+                    </div>
+
+                    <a
+                      href={study.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${study.title} live frontend demo (opens in a new tab)`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-text)] hover:bg-[var(--accent)] hover:text-[#FFFFFF] transition-colors"
+                    >
+                      <span>Open Live Demo</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* 08. Testing */}
@@ -3891,33 +3959,7 @@ export default function PortfolioApp() {
                   >
                     {/* Left Column */}
                     <div className="lg:col-span-6 space-y-5">
-                      <div className="inline-flex items-center px-2.5 py-1 rounded-[6px] bg-white/10 border border-white/15 font-mono text-[11px] text-white/90">
-                        {study.signalTag}
-                      </div>
-
-                      <div>
-                        <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] leading-tight">
-                          {study.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-white/75 mt-2">{study.role}</p>
-                      </div>
-
-                      <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
-                        {study.summary}
-                      </p>
-
-                      <div className="grid grid-cols-3 gap-3 pt-2 border-t border-white/15">
-                        {study.metrics.map((m) => (
-                          <div key={m.label}>
-                            <div className="font-mono text-xl sm:text-2xl font-semibold">
-                              {m.value}
-                            </div>
-                            <div className="text-xs text-white/75 mt-0.5">{m.label}</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
                         <button
                           type="button"
                           onClick={() => handleOpenCaseStudy(study)}
@@ -3926,16 +3968,42 @@ export default function PortfolioApp() {
                           Read Case Study
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </button>
-                        {study.behanceUrl && (
-                          <a
-                            href={study.behanceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/30 text-[#FFFFFF] text-sm font-medium hover:bg-white/10 transition-colors"
-                          >
-                            View on Behance
-                            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                          </a>
+                        {study.liveDemoUrl ? (
+                          <>
+                            <a
+                              href={study.liveDemoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${study.title} live frontend demo (opens in a new tab)`}
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/35 bg-white/10 text-[#FFFFFF] text-sm font-medium hover:bg-white/20 transition-colors"
+                            >
+                              <span>Open Live Demo</span>
+                              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                            </a>
+                            {study.behanceUrl && (
+                              <a
+                                href={study.behanceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1 min-h-[44px] px-2 text-sm font-medium text-white/85 hover:text-[#FFFFFF] underline underline-offset-4 transition-colors"
+                              >
+                                Behance
+                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </a>
+                            )}
+                          </>
+                        ) : (
+                          study.behanceUrl && (
+                            <a
+                              href={study.behanceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-white/30 text-[#FFFFFF] text-sm font-medium hover:bg-white/10 transition-colors"
+                            >
+                              View on Behance
+                              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                            </a>
+                          )
                         )}
                       </div>
                     </div>
