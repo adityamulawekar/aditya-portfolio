@@ -170,6 +170,8 @@ const CONTACT = {
   locationShort: 'Pune, India',
   linkedin: 'https://www.linkedin.com/in/aditya-mulawekar-790023220',
   behance: 'https://www.behance.net/adityamulawekar',
+  github: 'https://github.com/adityamulawekar',
+  portfolioRepoUrl: 'https://github.com/adityamulawekar/aditya-portfolio',
   resumeUrl:
     'https://drive.google.com/file/d/1zOi81dLUYwh08kedQO2_tPYPqg-2NZAM/view?usp=sharing',
 };
@@ -288,6 +290,28 @@ const FEATURED_CASE_STUDIES = [
         visualPlaceholder: {
           label: '[Visual: End-to-End Conversion & 1-Click GitHub Handoff Flow]',
           caption: 'State map covering Upload -> Pre-Flight -> Transformation -> Post-Flight -> Enrichment -> GitHub Sync.',
+        },
+        figmaToCode: {
+          label: 'From Figma to Code · Frontend Trade-offs',
+          intro:
+            'I built the standalone React + TypeScript simulation myself to validate how asynchronous states behave in a real browser. Three constraints shaped what changed between Figma and code:',
+          points: [
+            {
+              title: 'Tokens & Color-Independent States:',
+              detail:
+                'I translated my Figma palette into WCAG 2.2 AA surface and status tokens, pairing every INFO, OK, WARN, and Stop Migration state with icons and text labels rather than color alone.',
+            },
+            {
+              title: 'Live Async Telemetry:',
+              detail:
+                'Static screens hid how fast states shift during a real run, so I added aria-live="polite" status updates, 3 preloaded sample .docx scenarios (clean, warning, and slow abortable), and an immediate Stop Migration reset.',
+            },
+            {
+              title: '390px Mobile Reflow & Keyboard Focus:',
+              detail:
+                'Testing the live build on narrow viewports exposed cramped horizontal stepper nodes from the desktop Figma frame, so I adapted the 6-stage pipeline for mobile with 44px touch targets and visible focus-visible rings.',
+            },
+          ],
         },
       },
       testing: {
@@ -761,11 +785,12 @@ const WORK_EXPERIENCE = [
     period: 'Jul 2025 – Feb 2026',
     location: 'Pune, India',
     summary:
-      'Owned end-to-end UI/UX design across enterprise B2B SaaS documentation and AI-assisted product workflows, pairing Figma Auto Layout systems with WCAG 2.1 AA accessibility standards.',
+      'Owned end-to-end UI/UX design and AI-assisted design-to-code prototyping across enterprise B2B SaaS products, pairing Figma Auto Layout systems with WCAG 2.1 AA accessibility and browser-ready front-end execution.',
     highlights: [
       'Redesigned XmlShift from a manual 5-gate wizard into a zero-touch 6-stage migration pipeline, cutting active user workflow and wait time by ~75%.',
       'Overhauled enterprise documentation IA for DocManager, resolving 7 WCAG 2.1 AA contrast and screen-reader barriers and speeding up document retrieval by ~30%.',
       'Built reusable Figma Auto Layout component libraries across 7–8 responsive screens and integrated AI-assisted wireframing to save 5–6 days per sprint.',
+      'Translated Figma designs into interactive front-end prototypes and responsive UI code (React, Tailwind CSS, HTML/CSS) using AI-assisted workflows—validating real browser states, layout reflow, and accessibility to eliminate design-to-dev handoff friction.',
     ],
   },
 ];
@@ -774,19 +799,20 @@ const EDUCATION_DOSSIERS = [
   {
     id: 'be-comp',
     degree: 'B.E. in Computer Engineering',
-    institution: 'Savitribai Phule Pune University (SPPU)',
+    institution: "Pune District Education Association's College of Engineering (SPPU)",
     location: 'Pune, India',
     scoreValue: '7.38',
-    scoreCaption: 'CGPA · 2021–2025',
-    campusNote: 'Campus activity: Served as President of the college Cultural Club.',
+    scoreCaption: 'CGPA · Jun 2024',
+    campusNote:
+      'President, Cultural Club (2023–24) · Led event branding and design for the Annual Gathering.',
   },
   {
-    id: 'hsc',
-    degree: 'Higher Secondary Certificate (HSC)',
-    institution: 'Maharashtra State Board',
-    location: 'Pune, India',
+    id: 'diploma-comp',
+    degree: 'Diploma in Computer Engineering',
+    institution: 'MIT Polytechnic (MSBTE)',
+    location: 'Chh. Sambhajinagar, India',
     scoreValue: '90.97%',
-    scoreCaption: 'Aggregate · 2021',
+    scoreCaption: 'Score · Aug 2021',
     campusNote: null,
   },
 ];
@@ -2293,6 +2319,34 @@ function CaseStudyPage({
                     </figcaption>
                   )}
                 </figure>
+
+                {editorial.solution.figmaToCode && (
+                  <div className="p-5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] space-y-3">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+                      {editorial.solution.figmaToCode.label}
+                    </p>
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {editorial.solution.figmaToCode.intro}
+                    </p>
+                    <ul className="space-y-2.5 pt-0.5">
+                      {editorial.solution.figmaToCode.points.map((point) => (
+                        <li
+                          key={point.title}
+                          className="flex items-start gap-2.5 text-sm text-[var(--text-primary)] leading-relaxed"
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0 mt-2"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            <strong className="font-semibold">{point.title} </strong>
+                            <span className="text-[var(--text-secondary)]">{point.detail}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 {study.liveDemoUrl && (
                   <div className="mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5">
@@ -3891,18 +3945,20 @@ export default function PortfolioApp() {
         <section id="top" className="pt-10 pb-10 sm:pt-16 sm:pb-14">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
             <div className="hero-fade-in">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-secondary)]">
-                <MapPin className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
-                <span>Aditya Mulawekar · B2B SaaS UI/UX Designer · {CONTACT.locationShort}</span>
+              <div className="inline-flex items-center justify-center max-w-full px-3.5 py-1.5 sm:px-3 sm:py-1 rounded-2xl sm:rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-secondary)] text-center leading-snug">
+                <span>
+                  <MapPin className="inline-block w-3.5 h-3.5 text-[var(--accent)] mr-1.5 -mt-0.5 shrink-0" aria-hidden="true" />
+                  Aditya Mulawekar · UI/UX Designer &amp; AI-Native Design Engineer · {CONTACT.locationShort}
+                </span>
               </div>
 
               <h1 className="font-display text-[clamp(2.125rem,6.5vw,4.25rem)] [text-wrap:balance] font-semibold tracking-[-0.04em] leading-[1.06] text-[var(--text-primary)] mt-5 max-w-4xl mx-auto">
-                Turning problems into solutions
+                I design B2B SaaS products—and build them in code.
               </h1>
 
               <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mt-4 max-w-2xl mx-auto">
-                I design WCAG 2.1 AA compliant B2B SaaS interfaces, scalable Figma systems, and
-                AI-accelerated product workflows for enterprise engineering and technical teams.
+                UI/UX Designer and AI-assisted front-end developer turning complex enterprise
+                workflows into accessible Figma systems and live React + Tailwind interfaces.
               </p>
 
               <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
@@ -3958,15 +4014,27 @@ export default function PortfolioApp() {
                   screens and transparent decision-making.
                 </p>
               </div>
-              <a
-                href={CONTACT.behance}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline underline-offset-4"
-              >
-                Full Behance profile
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-5">
+                <a
+                  href={CONTACT.behance}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline underline-offset-4"
+                >
+                  Full Behance profile
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={CONTACT.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in a new tab)"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] underline underline-offset-4"
+                >
+                  GitHub profile
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             <div className="space-y-8">
@@ -4211,14 +4279,15 @@ export default function PortfolioApp() {
                   About me
                 </h2>
                 <p className="text-base text-[var(--text-primary)] leading-relaxed">
-                  I am a Computer Engineering graduate turned B2B SaaS UI/UX Designer based in
-                  Pune. Because I understand how HTML, CSS, and component trees behave in
-                  production, my Figma files hand off cleanly without layout surprises.
+                  I am a Computer Engineering graduate and UI/UX Designer in Pune who takes
+                  products from Figma straight to working front-end code. By pairing structured
+                  design systems with AI-assisted development workflows, I build my own designs
+                  into responsive, production-ready React and Tailwind interfaces.
                 </p>
                 <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                  My focus sits at the intersection of structured information architecture,
-                  WCAG 2.1 AA accessibility, and AI-assisted design workflows that cut
-                  wireframing cycles in half while raising craft.
+                  My work focuses on complex B2B SaaS workflows, clear information architecture,
+                  and WCAG 2.2 AA accessibility—eliminating design-to-code friction while keeping
+                  visual precision, contrast, and interactive states intact in the browser.
                 </p>
               </div>
 
@@ -4232,12 +4301,12 @@ export default function PortfolioApp() {
                     <dd className="font-medium text-[var(--text-primary)]">{CONTACT.locationShort}</dd>
                   </div>
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-[var(--text-muted)]">Core Focus</dt>
-                    <dd className="font-medium text-[var(--text-primary)]">B2B SaaS &amp; Design Systems</dd>
+                    <dt className="text-[var(--text-muted)]">Role Focus</dt>
+                    <dd className="font-medium text-[var(--text-primary)]">UI/UX Design &amp; Front-End</dd>
                   </div>
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-[var(--text-muted)]">Velocity</dt>
-                    <dd className="font-mono font-medium text-[var(--text-primary)]">-50% cycle time with AI</dd>
+                    <dt className="text-[var(--text-muted)]">Workflow</dt>
+                    <dd className="font-mono font-medium text-[var(--text-primary)]">Figma + AI-to-React</dd>
                   </div>
                   <div className="py-2.5 flex justify-between gap-4">
                     <dt className="text-[var(--text-muted)]">Recognition</dt>
@@ -4333,7 +4402,7 @@ export default function PortfolioApp() {
                   Work experience
                 </h3>
                 <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-sm">
-                  Hands-on B2B SaaS product design, WCAG 2.1 AA audits, and engineering collaboration.
+                  Hands-on B2B SaaS product design, WCAG 2.1 AA audits, and AI-assisted design-to-code execution.
                 </p>
               </div>
 
@@ -4545,12 +4614,12 @@ export default function PortfolioApp() {
           </div>
 
           <div className="mt-10 pt-6 border-t border-[#2B2E35] flex flex-wrap items-center justify-between gap-4 text-xs text-[#B3B7B0]">
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
                 href={CONTACT.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center min-h-[44px] rounded-[4px] hover:text-[#FFFFFF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
               >
                 LinkedIn
               </a>
@@ -4558,20 +4627,45 @@ export default function PortfolioApp() {
                 href={CONTACT.behance}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center min-h-[44px] rounded-[4px] hover:text-[#FFFFFF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
               >
                 Behance
+              </a>
+              <a
+                href={CONTACT.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub (opens in a new tab)"
+                className="inline-flex items-center min-h-[44px] rounded-[4px] hover:text-[#FFFFFF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+              >
+                GitHub
               </a>
               <a
                 href={CONTACT.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#FFFFFF] transition-colors"
+                className="inline-flex items-center min-h-[44px] rounded-[4px] hover:text-[#FFFFFF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
               >
                 Resume
               </a>
             </div>
             <div className="font-mono">© {new Date().getFullYear()} {CONTACT.shortName}</div>
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-[#2B2E35]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#B3B7B0]">
+            <p className="font-mono leading-relaxed">
+              Designed &amp; coded by Aditya in React &amp; Tailwind · Custom Light/Dark WCAG tokens &amp; HTML5 Canvas Bounce game
+            </p>
+            <a
+              href={CONTACT.portfolioRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View portfolio source code on GitHub (opens in a new tab)"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 shrink-0 rounded-[4px] font-mono text-[#ECEEE9] hover:text-[#FFFFFF] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+            >
+              <span>View Source</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
           </div>
 
           {/* Playable Classic 2D Bounce Game */}
