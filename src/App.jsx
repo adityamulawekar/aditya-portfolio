@@ -2973,11 +2973,6 @@ const BounceGame = memo(function BounceGame({ theme = 'dark' }) {
     setStatus('playing');
   }, [status, buildLevelState]);
 
-  const handleRestartFullGame = useCallback(() => {
-    buildLevelState(0, 3, 0);
-    setStatus('playing');
-  }, [buildLevelState]);
-
   const handleTogglePause = useCallback(() => {
     setStatus((prev) => (prev === 'playing' ? 'paused' : prev === 'paused' ? 'playing' : prev));
   }, []);
@@ -3694,53 +3689,6 @@ export default function PortfolioApp() {
             border-color: CanvasText !important;
             background-color: CanvasText !important;
           }
-        }
-        [data-theme="dark"] {
-          --bg-canvas: #111214;
-          --bg-surface: #181A1E;
-          --bg-subtle: #202329;
-          --text-primary: #ECEEE9;
-          --text-secondary: #A1A5AE;
-          --text-muted: #8F948C;
-          --border-hairline: #272A30;
-          --border-strong: #3E434D;
-          --accent: #6EA8FE;
-          --accent-hover: #93C0FF;
-          --btn-primary-bg: #ECEEE9;
-          --btn-primary-text: #111214;
-          --focus-ring: #6EA8FE;
-          --diag-surface: #16181D;
-          --diag-node-bg: #1E222B;
-          --diag-node-border: #475569;
-          --diag-node-text: #F1F5F9;
-          --diag-danger-bg: #2D1215;
-          --diag-danger-border: #F87171;
-          --diag-danger-text: #FCA5A5;
-          --diag-danger-pill-bg: #DC2626;
-          --diag-danger-pill-text: #FFFFFF;
-          --diag-info-bg: #132038;
-          --diag-info-border: #60A5FA;
-          --diag-info-text: #BFDBFE;
-          --diag-info-subtext: #93C5FD;
-          --diag-exec-bg: #162032;
-          --diag-exec-border: #38BDF8;
-          --diag-exec-title: #BAE6FD;
-          --diag-exec-sub: #E2E8F0;
-          --diag-exec-note: #86EFAC;
-          --diag-success-bg: #0B2920;
-          --diag-success-border: #34D399;
-          --diag-success-text: #A7F3D0;
-          --diag-success-subtext: #6EE7B7;
-          --diag-green-solid: #10B981;
-          --diag-green-solid-fg: #0B1120;
-          --diag-check-bg: #60A5FA;
-          --diag-check-fg: #0B1120;
-          --diag-cross-bg: #F87171;
-          --diag-cross-fg: #111214;
-          --diag-warn-bg: #FACC15;
-          --diag-warn-fg: #1C1917;
-          --diag-icon-pill-bg: #1E2A4A;
-          --diag-icon-pill-fg: #BFDBFE;
         }
         html { scroll-behavior: smooth; }
         @keyframes heroFadeIn {
@@ -4574,7 +4522,7 @@ export default function PortfolioApp() {
         </section>
       </main>
 
-      {/* PURE DARK FOOTER & PLAYABLE "ADITYA" PAC-MAN ARCADE */}
+      {/* PURE DARK FOOTER & PLAYABLE CLASSIC 2D BOUNCE GAME */}
       <footer id="contact" className="bg-[#0D0E10] text-[#ECEEE9] border-t border-[#2B2E35] py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-xl mx-auto space-y-5">
