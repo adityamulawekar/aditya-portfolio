@@ -173,7 +173,7 @@ const CONTACT = {
   github: 'https://github.com/adityamulawekar',
   portfolioRepoUrl: 'https://github.com/adityamulawekar/aditya-portfolio',
   resumeUrl:
-    'https://drive.google.com/file/d/1zOi81dLUYwh08kedQO2_tPYPqg-2NZAM/view?usp=sharing',
+    'https://drive.google.com/file/d/1V9QGMfd45FFTSl5A0NVOEypFsPsR_YXf/view?usp=sharing',
 };
 
 const NAV_LINKS = [
